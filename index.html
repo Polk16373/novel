@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Bound for the Realms — สู่ห้วงนครา</title>
+  <title>Bound for the Realms — Spicy Noodle Factory</title>
   <style>
     :root {
       --bg: #ffffff;
@@ -50,7 +50,6 @@
       box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
     }
 
-    /* กลุ่มชื่อ+โลโก้เวอร์ชันย่อ (โชว์เมื่อเลื่อนพ้นส่วนหัวใหญ่) */
     .compact-brand {
       display: flex;
       align-items: center;
@@ -83,7 +82,8 @@
 
     .compact-brand .sub {
       font-size: 9px;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
       color: var(--muted);
       white-space: nowrap;
       overflow: hidden;
@@ -98,7 +98,6 @@
       text-overflow: ellipsis;
     }
 
-    /* ปุ่มฟันเฟืองมุมขวาบน */
     .gear-btn {
       margin-left: auto;
       width: 42px;
@@ -125,42 +124,60 @@
       border-bottom: 1px solid var(--border);
     }
 
-    .studio-kicker,
-    .thai-subtitle {
+    .studio-kicker {
       font-size: 12px;
       letter-spacing: 0.08em;
       color: var(--muted);
-      margin: 0;
+      margin: 0 0 8px;
+      text-align: center;
     }
 
-    .studio-kicker {
-      margin-bottom: 6px;
+    .title-stack {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+
+    .title-box {
+      display: inline-flex;
+      flex-direction: column;
     }
 
     .series-title {
-      margin: 0 0 8px;
-      text-align: center;
+      margin: 0;
       font-size: clamp(24px, 6.2vw, 40px);
       font-weight: 800;
-      line-height: 1.2;
+      line-height: 1.18;
       letter-spacing: -0.01em;
     }
 
     .thai-subtitle {
-      text-align: left;
-      margin-bottom: 14px;
+      align-self: flex-end;
+      margin: 6px 0 0;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      line-height: 1.2;
     }
 
     .logo-row {
       display: flex;
       align-items: center;
       justify-content: flex-start;
+      gap: 10px;
     }
 
     .brand-logo {
       width: 38px;
       height: 38px;
       display: block;
+    }
+
+    .logo-caption {
+      font-size: 11px;
+      color: var(--muted);
+      border-left: 2px solid var(--accent);
+      padding-left: 8px;
     }
 
     /* พื้นที่รอส่วนที่ 3 และ 4 */
@@ -177,6 +194,18 @@
       color: var(--muted);
       font-size: 14px;
       background: var(--surface);
+    }
+
+    /* กล่องเผื่อความสูงชั่วคราวเพื่อลองเลื่อนดูแถบย่อด้านบน */
+    .scroll-spacer {
+      margin-top: 20px;
+      min-height: 75vh;
+      border: 1px dashed var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      color: var(--muted);
+      font-size: 13px;
+      background: var(--bg);
     }
 
     /* ส่วนที่ 2: หน้าต่างตั้งค่าสไลด์จากด้านขวา */
@@ -271,7 +300,6 @@
 </head>
 <body>
 
-  <!-- แถบบนคงที่: ปุ่มฟันเฟืองมุมขวาบน + ชื่อย่อเมื่อเลื่อนลง -->
   <header id="topbar" class="topbar">
     <div class="compact-brand" aria-hidden="true">
       <svg class="mini-logo" viewBox="0 0 48 48" fill="none">
@@ -281,7 +309,7 @@
       </svg>
       <div class="compact-text">
         <span class="sub">Spicy Noodle Factory</span>
-        <span class="main">Bound for the Realms · สู่ห้วงนครา</span>
+        <span class="main">Bound for the Realms</span>
       </div>
     </div>
 
@@ -293,28 +321,33 @@
     </button>
   </header>
 
-  <!-- ส่วนที่ 1: หัวชื่อเรื่องหลัก -->
   <section id="hero-sentinel" class="hero-title">
     <p class="studio-kicker">Spicy Noodle Factory</p>
-    <h1 class="series-title">Bound for the Realms</h1>
-    <p class="thai-subtitle">สู่ห้วงนครา</p>
+    <div class="title-stack">
+      <div class="title-box">
+        <h1 class="series-title">Bound for the Realms</h1>
+        <p class="thai-subtitle">สู่ห้วงนครา</p>
+      </div>
+    </div>
     <div class="logo-row">
       <svg class="brand-logo" viewBox="0 0 48 48" fill="none" aria-label="โลโก้ Spicy Noodle Factory">
         <circle cx="24" cy="24" r="21.5" fill="#ffffff" stroke="#141418" stroke-width="2.4" />
         <path d="M11.5 25.5c0 7.4 5.6 11.5 12.5 11.5s12.5-4.1 12.5-11.5h-25Z" fill="#d93829" />
         <path d="M16.5 18.5c0-3 3.2-3.2 3.2-6.2M24 19.5c0-3.2 3.2-3.4 3.2-6.6M31.5 18.5c0-3 3.2-3.2 3.2-6.2" stroke="#141418" stroke-width="2.2" stroke-linecap="round" />
       </svg>
+      <span class="logo-caption">SNF Emblem</span>
     </div>
   </section>
 
-  <!-- พื้นที่รอส่วนที่ 3 และ 4 -->
   <main class="menu-body">
     <div class="placeholder-slot">
       พื้นที่รอส่วนที่ 3 และส่วนที่ 4 (เดี๋ยวค่อยเติมต่อ)
     </div>
+    <div class="scroll-spacer">
+      พื้นที่ทดสอบการเลื่อนชั่วคราว (เอาออกได้ตอนลงส่วนที่ 3 และ 4)
+    </div>
   </main>
 
-  <!-- ส่วนที่ 2: หน้าต่างตั้งค่าสไลด์จากด้านขวา -->
   <div id="drawer-backdrop" class="drawer-backdrop" aria-hidden="true"></div>
   <aside id="settings-drawer" class="settings-drawer" aria-label="ตั้งค่า" aria-hidden="true">
     <div class="drawer-header">
@@ -332,7 +365,6 @@
     const topbar = document.getElementById("topbar");
     const heroSentinel = document.getElementById("hero-sentinel");
 
-    // ย่อโลโก้+ชื่อเรื่องไปมุมบนซ้ายเมื่อเลื่อนพ้นส่วนหัว
     const headerObserver = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -344,7 +376,6 @@
     );
     headerObserver.observe(heroSentinel);
 
-    // เปิด-ปิด Drawer ตั้งค่า
     const openBtn = document.getElementById("open-settings");
     const closeBtn = document.getElementById("close-settings");
     const drawer = document.getElementById("settings-drawer");
