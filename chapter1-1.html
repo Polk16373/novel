@@ -1,1 +1,240 @@
-...
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ตอนที่ 1: The Hidden Realm - Bound for the Realms</title>
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Kanit', sans-serif;
+            background-color: #ffffff;
+            color: #11161d;
+            line-height: 1.8;
+            padding-bottom: 60px;
+        }
+
+        /* แถบด้านบนสุด (มุมซ้ายบนเป็นโลโก้เรื่อง กดกลับหน้าหลักได้) */
+        .top-bar {
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 16px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .brand-mini {
+            text-decoration: none;
+            color: inherit;
+            display: inline-block;
+            transition: opacity 0.2s;
+        }
+
+        .brand-mini:hover {
+            opacity: 0.7;
+        }
+
+        .brand-studio {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.65rem;
+            color: #6c757d;
+            line-height: 1.2;
+        }
+
+        .brand-title-en {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 0.95rem;
+            color: #11161d;
+            line-height: 1.1;
+        }
+
+        .brand-title-th {
+            font-size: 0.7rem;
+            color: #555e68;
+            text-align: right;
+            line-height: 1.1;
+        }
+
+        /* ส่วนหัวข้อตอนตรงกลาง (เลียนแบบโครงสร้างหน้าหลัก) */
+        .chapter-header {
+            width: 100%;
+            max-width: 720px;
+            margin: 24px auto 0;
+            padding: 0 20px;
+        }
+
+        .header-box {
+            max-width: 440px;
+            margin: 0 auto;
+        }
+
+        .chapter-number {
+            font-size: 0.9rem;
+            color: #6c757d;
+            font-weight: 400;
+            margin-bottom: 2px;
+        }
+
+        .chapter-title-en {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: clamp(1.75rem, 6.5vw, 2.4rem);
+            color: #11161d;
+            text-align: center;
+            line-height: 1.15;
+            letter-spacing: -0.5px;
+        }
+
+        .chapter-title-th {
+            font-size: clamp(0.95rem, 3.5vw, 1.1rem);
+            color: #555e68;
+            text-align: right;
+            margin-top: 2px;
+        }
+
+        /* โลโก้ถ้วยมาม่า + เส้นคั่น (เหมือนหน้าหลัก) */
+        .divider-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 14px;
+            padding-bottom: 18px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .mini-logo {
+            width: 28px;
+            height: 28px;
+            flex-shrink: 0;
+        }
+
+        .divider-tag {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.7rem;
+            color: #8c959f;
+            border-left: 1px solid #d0d7de;
+            padding-left: 10px;
+        }
+
+        /* พื้นที่เนื้อหานิยาย */
+        .novel-content {
+            width: 100%;
+            max-width: 720px;
+            margin: 32px auto;
+            padding: 0 22px;
+            font-size: clamp(1.05rem, 4vw, 1.15rem);
+            font-weight: 300;
+            color: #1f2328;
+        }
+
+        .novel-content p {
+            margin-bottom: 1.4em;
+            text-indent: 1.8em; /* ย่อหน้าแบบหนังสือนิยาย */
+        }
+
+        /* ปุ่มนำทางด้านล่าง */
+        .chapter-nav {
+            width: 100%;
+            max-width: 720px;
+            margin: 48px auto 0;
+            padding: 24px 20px 0;
+            border-top: 1px solid #e5e7eb;
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .nav-btn {
+            flex: 1;
+            text-align: center;
+            padding: 12px 16px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 400;
+            transition: all 0.2s;
+        }
+
+        .btn-home {
+            background-color: #f3f4f6;
+            color: #11161d;
+        }
+
+        .btn-home:hover {
+            background-color: #e5e7eb;
+        }
+
+        .btn-next {
+            background-color: #11161d;
+            color: #ffffff;
+        }
+
+        .btn-next:hover {
+            background-color: #333c48;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- มุมซ้ายบน: โลโก้ชื่อเรื่องขนาดเล็ก (คลิกกลับหน้าหลักได้) -->
+    <nav class="top-bar">
+        <a href="index.html" class="brand-mini">
+            <div class="brand-studio">Spicy Noodle Factory</div>
+            <div class="brand-title-en">Bound for the Realms</div>
+            <div class="brand-title-th">สู่ห้วงนครา</div>
+        </a>
+    </nav>
+
+    <!-- ส่วนหัวข้อตอนที่ 1 -->
+    <header class="chapter-header">
+        <div class="header-box">
+            <div class="chapter-number">ตอนที่ 1</div>
+            <h1 class="chapter-title-en">The Hidden Realm</h1>
+            <div class="chapter-title-th">ดินแดนลับแล</div>
+        </div>
+
+        <!-- โลโก้ถ้วยมาม่าและเส้นคั่น -->
+        <div class="divider-row">
+            <div class="mini-logo">
+                <svg viewBox="0 0 100 100" width="100%" height="100%" xmlns="http://w3.org">
+                    <circle cx="50" cy="50" r="44" fill="none" stroke="#11161d" stroke-width="6" />
+                    <path d="M 38 38 L 41 27" stroke="#11161d" stroke-width="5.5" stroke-linecap="round" />
+                    <path d="M 49 38 L 52 27" stroke="#11161d" stroke-width="5.5" stroke-linecap="round" />
+                    <path d="M 60 38 L 63 27" stroke="#11161d" stroke-width="5.5" stroke-linecap="round" />
+                    <path d="M 27 49 L 73 49 A 23 23 0 0 1 27 49 Z" fill="#d93829" />
+                </svg>
+            </div>
+            <span class="divider-tag">SNF Emblem</span>
+        </div>
+    </header>
+
+    <!-- พื้นที่สำหรับวางเนื้อหานิยาย -->
+    <main class="novel-content">
+        <p>
+            วางเนื้อหานิยายย่อหน้าที่ 1 ของคุณตรงนี้ได้เลยครับ สามารถก๊อปปี้แท็ก &lt;p&gt;...&lt;/p&gt; เพิ่มได้ตามจำนวนย่อหน้าที่มี
+        </p>
+        <p>
+            วางเนื้อหานิยายย่อหน้าที่ 2 ตรงนี้ ระบบจะจัดย่อหน้าและระยะห่างระหว่างบรรทัดให้อ่านง่ายทั้งบนจอมือถือและคอมพิวเตอร์อัตโนมัติ
+        </p>
+    </main>
+
+    <!-- ปุ่มเปลี่ยนตอนด้านล่าง -->
+    <footer class="chapter-nav">
+        <a href="index.html" class="nav-btn btn-home">กลับหน้าหลัก</a>
+        <a href="chapter1-2.html" class="nav-btn btn-next">ตอนถัดไป &rarr;</a>
+    </footer>
+
+</body>
+</html>
+
