@@ -26,6 +26,7 @@
       --backdrop: rgba(15, 17, 21, 0.42);
       --header-h: 58px;
       --theme-speed: 0.6s;
+      --ch1-red: #b50c0c;
     }
 
     [data-theme="dark"] {
@@ -248,9 +249,9 @@
       isolation: isolate;
       width: 100%;
       padding: 16px 18px;
-      background-color: #9e1111;
+      background-color: var(--ch1-red);
       color: #ffffff;
-      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.65);
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.55);
       border: 0;
       display: flex;
       align-items: center;
@@ -274,11 +275,11 @@
       background-repeat: no-repeat;
       background-position: 18% center;
       background-size: auto 235%;
-      opacity: 0.85;
+      opacity: 0.95;
       pointer-events: none;
     }
 
-    /* กลบขอบดำซ้าย-ขวาของรูป และไล่สีแดงกลืนไปทางขวา */
+    /* ไล่สีแดงให้ตรงกับพื้นธงใหม่และกลืนไปทางขวา */
     .chapter-btn::after {
       content: "";
       position: absolute;
@@ -286,11 +287,11 @@
       z-index: -1;
       background: linear-gradient(
         90deg,
-        #9e1111 0%,
-        rgba(158, 17, 17, 0.22) 10%,
-        rgba(158, 17, 17, 0.45) 36%,
-        rgba(158, 17, 17, 0.92) 68%,
-        #9e1111 100%
+        rgba(181, 12, 12, 0.08) 0%,
+        rgba(181, 12, 12, 0.14) 22%,
+        rgba(181, 12, 12, 0.52) 42%,
+        rgba(181, 12, 12, 0.95) 68%,
+        var(--ch1-red) 100%
       );
       pointer-events: none;
     }
@@ -308,7 +309,7 @@
     .chapter-count {
       font-size: 12px;
       font-weight: 500;
-      color: rgba(255, 255, 255, 0.92);
+      color: rgba(255, 255, 255, 0.94);
     }
 
     .chapter-chevron {
@@ -316,7 +317,7 @@
       height: 20px;
       display: grid;
       place-items: center;
-      color: rgba(255, 255, 255, 0.92);
+      color: rgba(255, 255, 255, 0.94);
       transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), color 0.2s ease;
     }
 
@@ -640,206 +641,4 @@
       color: var(--muted);
       font-size: 13px;
       transition:
-        background-color var(--theme-speed) ease,
-        border-color var(--theme-speed) ease,
-        color var(--theme-speed) ease;
-    }
-
-    @media (min-width: 900px) {
-      .topbar { padding: 0 28px; }
-      .hero-title { padding: 18px 28px 26px; }
-      .menu-body { padding: 28px 28px 140px; }
-    }
-  </style>
-</head>
-<body>
-
-  <header id="topbar" class="topbar">
-    <div class="compact-brand" aria-hidden="true">
-      <svg class="mini-logo" viewBox="0 0 48 48" fill="none">
-        <circle class="logo-stroke" cx="24" cy="24" r="21" stroke-width="2.5" />
-        <path d="M12 25c0 7 5.4 11 12 11s12-4 12-11H12Z" fill="#d93829" />
-        <path class="logo-stroke" d="M17 18c0-3 3-3 3-6M24 19c0-3 3-3 3-6M31 18c0-3 3-3 3-6" stroke-width="2.2" stroke-linecap="round" />
-      </svg>
-      <div class="compact-text">
-        <span class="sub">Spicy Noodle Factory</span>
-        <span class="main">Bound for the Realms</span>
-      </div>
-    </div>
-
-    <button id="open-settings" class="gear-btn" type="button" aria-label="เปิดการตั้งค่า" aria-expanded="false" aria-controls="settings-drawer">
-      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-        <circle cx="12" cy="12" r="3" />
-        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
-      </svg>
-    </button>
-  </header>
-
-  <section id="hero-sentinel" class="hero-title">
-    <p class="studio-kicker">Spicy Noodle Factory</p>
-    <div class="title-stack">
-      <div class="title-box">
-        <h1 class="series-title">Bound for the Realms</h1>
-        <p class="thai-subtitle">สู่ห้วงนครา</p>
-      </div>
-    </div>
-    <div class="logo-row">
-      <svg class="brand-logo" viewBox="0 0 48 48" fill="none" aria-label="โลโก้ Spicy Noodle Factory">
-        <circle class="logo-fill-bg logo-stroke" cx="24" cy="24" r="21.5" stroke-width="2.4" />
-        <path d="M11.5 25.5c0 7.4 5.6 11.5 12.5 11.5s12.5-4.1 12.5-11.5h-25Z" fill="#d93829" />
-        <path class="logo-stroke" d="M16.5 18.5c0-3 3.2-3.2 3.2-6.2M24 19.5c0-3 3.2-3.4 3.2-6.6M31.5 18.5c0-3 3.2-3.2 3.2-6.2" stroke-width="2.2" stroke-linecap="round" />
-      </svg>
-      <span class="logo-caption">SNF Emblem</span>
-    </div>
-  </section>
-
-  <!-- ส่วนที่ 3: สารบัญ -->
-  <main class="menu-body">
-    <div id="chapter-1" class="chapter-group">
-      <button class="chapter-btn" type="button" aria-expanded="false" aria-controls="episodes-1">
-        <span>บทที่ 1</span>
-        <span class="chapter-meta">
-          <span class="chapter-count">5 ตอน</span>
-          <span class="chapter-chevron" aria-hidden="true">▾</span>
-        </span>
-      </button>
-
-      <div id="episodes-1" class="episode-drawer">
-        <div class="episode-inner">
-          <ul class="episode-list">
-            <li><a class="episode-link" href="body.html?chapter=1-1"><span>ตอนที่ 1</span><span class="episode-arrow">→</span></a></li>
-            <li><a class="episode-link" href="body.html?chapter=1-2"><span>ตอนที่ 2</span><span class="episode-arrow">→</span></a></li>
-            <li><a class="episode-link" href="body.html?chapter=1-3"><span>ตอนที่ 3</span><span class="episode-arrow">→</span></a></li>
-            <li><a class="episode-link" href="body.html?chapter=1-4"><span>ตอนที่ 4</span><span class="episode-arrow">→</span></a></li>
-            <li><a class="episode-link" href="body.html?chapter=1-5"><span>ตอนที่ 5</span><span class="episode-arrow">→</span></a></li>
-          </ul>
-        </div>
-      </div>
-    </div>
-
-    <div class="placeholder-slot">
-      พื้นที่รอส่วนที่ 4 (เดี๋ยวค่อยเติมต่อ)
-    </div>
-  </main>
-
-  <div id="drawer-backdrop" class="drawer-backdrop"></div>
-  <aside id="settings-drawer" class="settings-drawer" aria-label="ตั้งค่า">
-    <div class="drawer-header">
-      <h2>ตั้งค่า</h2>
-      <button id="close-settings" class="close-btn" type="button" aria-label="ปิดการตั้งค่า">&times;</button>
-    </div>
-    <div id="settings-slots" class="drawer-content">
-      <div class="setting-card">
-        <div class="setting-label">
-          <span class="title">โหมดการแสดงผล</span>
-          <span id="theme-status" class="desc">โหมดสว่าง</span>
-        </div>
-
-        <button id="theme-switch" class="sky-switch" type="button" role="switch" aria-checked="false" aria-label="สลับโหมดมืดและโหมดสว่าง">
-          <span class="sky-stars" aria-hidden="true">
-            <span></span><span></span><span></span>
-          </span>
-          <span class="sky-clouds" aria-hidden="true"></span>
-          <span class="sky-thumb" aria-hidden="true">
-            <span class="celestial sun-orb">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-                <circle cx="12" cy="12" r="5.5" fill="#ffd93b" />
-                <path d="M12 2.5v2.3M12 19.2v2.3M2.5 12h2.3M19.2 12h2.3M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6" stroke="#ffd93b" stroke-width="2" stroke-linecap="round" />
-              </svg>
-            </span>
-            <span class="celestial moon-orb">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-                <path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z" fill="#f4f1c9" />
-              </svg>
-            </span>
-          </span>
-        </button>
-      </div>
-
-      <div class="setting-placeholder">
-        ช่องว่างสำหรับใส่ตัวเลือกตั้งค่าเพิ่มเติมในภายหลัง
-      </div>
-    </div>
-  </aside>
-
-  <script>
-    const root = document.documentElement;
-    const themeSwitch = document.getElementById("theme-switch");
-    const themeStatus = document.getElementById("theme-status");
-
-    function applyTheme(theme, save = true) {
-      root.setAttribute("data-theme", theme);
-      const isDark = theme === "dark";
-      themeSwitch.setAttribute("aria-checked", String(isDark));
-      themeStatus.textContent = isDark ? "โหมดมืด" : "โหมดสว่าง";
-      if (save) {
-        try { localStorage.setItem("snf-theme", theme); } catch (e) {}
-      }
-    }
-
-    applyTheme(root.getAttribute("data-theme") || "light", false);
-
-    themeSwitch.addEventListener("click", () => {
-      const nextTheme = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
-      applyTheme(nextTheme, true);
-    });
-
-    if (window.matchMedia) {
-      const media = window.matchMedia("(prefers-color-scheme: dark)");
-      media.addEventListener("change", (e) => {
-        try {
-          if (!localStorage.getItem("snf-theme")) {
-            applyTheme(e.matches ? "dark" : "light", false);
-          }
-        } catch (err) {}
-      });
-    }
-
-    const topbar = document.getElementById("topbar");
-    const heroSentinel = document.getElementById("hero-sentinel");
-
-    const headerObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          const pastHero = !entry.isIntersecting && entry.boundingClientRect.top < 0;
-          topbar.classList.toggle("is-compact", pastHero);
-        });
-      },
-      { threshold: 0, rootMargin: "-58px 0px 0px 0px" }
-    );
-    headerObserver.observe(heroSentinel);
-
-    const openBtn = document.getElementById("open-settings");
-    const closeBtn = document.getElementById("close-settings");
-    const drawer = document.getElementById("settings-drawer");
-    const backdrop = document.getElementById("drawer-backdrop");
-
-    function setDrawerOpen(open) {
-      drawer.classList.toggle("is-open", open);
-      backdrop.classList.toggle("is-open", open);
-      openBtn.setAttribute("aria-expanded", String(open));
-      drawer.inert = !open;
-      document.body.style.overflow = open ? "hidden" : "";
-    }
-
-    drawer.inert = true;
-
-    openBtn.addEventListener("click", () => setDrawerOpen(true));
-    closeBtn.addEventListener("click", () => setDrawerOpen(false));
-    backdrop.addEventListener("click", () => setDrawerOpen(false));
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && drawer.classList.contains("is-open")) {
-        setDrawerOpen(false);
-      }
-    });
-
-    const chapterGroup = document.getElementById("chapter-1");
-    const chapterBtn = chapterGroup.querySelector(".chapter-btn");
-
-    chapterBtn.addEventListener("click", () => {
-      const isOpen = chapterGroup.classList.toggle("is-open");
-      chapterBtn.setAttribute("aria-expanded", String(isOpen));
-    });
-  </script>
-</body>
-</html>
+        background-color var(--theme
