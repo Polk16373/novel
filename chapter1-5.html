@@ -2,10 +2,135 @@
 <html lang="th">
 <head>
     <meta charset="UTF-8">
-    <title>ตอนที่ 1-5</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bound for the Realms - สู่ห้วงนครา</title>
+    <!-- นำเข้าฟอนต์ภาษาไทยและอังกฤษที่ดูสะอาดตาและใกล้เคียงต้นฉบับ -->
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Kanit', sans-serif;
+            background-color: #ffffff;
+            color: #11161d;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* ส่วนหัวข้อด้านบนสุด (เลียนแบบภาพที่ 1) */
+        header {
+            width: 100%;
+            max-width: 600px;
+            padding: 28px 20px 16px;
+            text-align: center;
+            z-index: 2;
+        }
+
+        .title-en {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: clamp(1.6rem, 6.5vw, 2.4rem); /* ปรับขนาดอัตโนมัติตามจอมือถือ-คอม */
+            color: #11161d;
+            letter-spacing: -0.5px;
+            line-height: 1.1;
+        }
+
+        .title-th {
+            font-size: clamp(0.9rem, 3.5vw, 1.1rem);
+            font-weight: 400;
+            color: #555e68;
+            text-align: right;
+            margin-top: 4px;
+            padding-right: 4px;
+        }
+
+        /* โลโก้ถ้วยมาม่า SVG พื้นหลังจางๆ (เลียนแบบภาพที่ 2) */
+        .watermark-bg {
+            position: fixed;
+            top: 52%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: min(75vw, 340px);
+            height: min(75vw, 340px);
+            opacity: 0.12; /* ปรับความจางตรงนี้ (0.05 = จางมาก, 0.2 = เข้มขึ้น) */
+            z-index: 1;
+            pointer-events: none; /* ทำให้กดทะลุผ่านโลโก้ได้ */
+        }
+
+        /* กล่องข้อความตรงกลางหน้าจอ */
+        main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+            z-index: 2;
+            width: 100%;
+            max-width: 500px;
+        }
+
+        .status-text {
+            font-size: clamp(1.2rem, 5vw, 1.5rem);
+            font-weight: 700;
+            color: #11161d;
+            margin-bottom: 24px;
+        }
+
+        .back-btn {
+            display: inline-block;
+            padding: 12px 28px;
+            background-color: #11161d;
+            color: #ffffff;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: background-color 0.2s ease;
+        }
+
+        .back-btn:hover {
+            background-color: #333c48;
+        }
+    </style>
 </head>
 <body>
-    <h1>ตอนที่ 1-5</h1>
-    <p>111</p>
+
+    <!-- ส่วนหัวข้อด้านบน -->
+    <header>
+        <div class="title-en">Bound for the Realms</div>
+        <div class="title-th">สู่ห้วงนครา</div>
+    </header>
+
+    <!-- โลโก้ถ้วยมาม่าสร้างด้วยโค้ด SVG (ไม่ใช้ไฟล์รูปภาพ) -->
+    <div class="watermark-bg">
+        <svg viewBox="0 0 100 100" width="100%" height="100%" xmlns="http://w3.org">
+            <!-- วงกลมขอบนอกสีดำ -->
+            <circle cx="50" cy="50" r="44" fill="none" stroke="#11161d" stroke-width="5" />
+            
+            <!-- ควัน/ไอน้ำ 3 ขีดด้านบน -->
+            <path d="M 38 38 L 41 27" stroke="#11161d" stroke-width="4.5" stroke-linecap="round" />
+            <path d="M 49 38 L 52 27" stroke="#11161d" stroke-width="4.5" stroke-linecap="round" />
+            <path d="M 60 38 L 63 27" stroke="#11161d" stroke-width="4.5" stroke-linecap="round" />
+            
+            <!-- ถ้วยครึ่งวงกลมสีแดง -->
+            <path d="M 27 49 L 73 49 A 23 23 0 0 1 27 49 Z" fill="#d93829" />
+        </svg>
+    </div>
+
+    <!-- เนื้อหาแจ้งเตือนตรงกลาง -->
+    <main>
+        <p class="status-text">ยังไม่มีการอัพเดทมาถึงตรงนี้</p>
+        <a href="index.html" class="back-btn">กลับหน้าสารบัญ</a>
+    </main>
+
 </body>
 </html>
