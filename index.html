@@ -22,7 +22,7 @@
       --muted: #666873;
       --border: #e5e5ea;
       --accent: #d93829;
-      --topbar-bg: rgba(255, 255, 255, 0.96);
+      --topbar-bg: rgba(255, 255, 255, 0.92);
       --backdrop: rgba(15, 17, 21, 0.42);
       --header-h: 58px;
       --theme-speed: 0.6s;
@@ -34,7 +34,7 @@
       --ink: #f4f5f7;
       --muted: #9da3b4;
       --border: #2a2f3c;
-      --topbar-bg: rgba(15, 17, 21, 0.96);
+      --topbar-bg: rgba(15, 17, 21, 0.92);
       --backdrop: rgba(0, 0, 0, 0.62);
     }
 
@@ -50,7 +50,6 @@
       transition: background-color var(--theme-speed) ease, color var(--theme-speed) ease;
     }
 
-    /* เอา backdrop-filter ออกเพื่อไม่ให้ GPU มือถือหน่วงตอนเฟดธีม */
     .topbar {
       position: sticky;
       top: 0;
@@ -63,8 +62,12 @@
       justify-content: space-between;
       gap: 12px;
       background: var(--topbar-bg);
+      backdrop-filter: blur(10px);
       border-bottom: 1px solid transparent;
-      transition: background-color var(--theme-speed) ease, border-color 0.25s ease;
+      transition:
+        background-color var(--theme-speed) ease,
+        border-color 0.25s ease,
+        box-shadow 0.25s ease;
     }
 
     .topbar.is-compact {
@@ -81,7 +84,6 @@
       transform: translateY(-6px);
       pointer-events: none;
       transition: opacity 0.22s ease, transform 0.22s ease;
-      will-change: opacity, transform;
     }
 
     .topbar.is-compact .compact-brand {
@@ -111,6 +113,7 @@
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+      transition: color var(--theme-speed) ease;
     }
 
     .compact-brand .main {
@@ -120,6 +123,7 @@
       overflow: hidden;
       text-overflow: ellipsis;
       color: var(--ink);
+      transition: color var(--theme-speed) ease;
     }
 
     .gear-btn {
@@ -134,21 +138,31 @@
       border: 1px solid var(--border);
       border-radius: 999px;
       cursor: pointer;
-      transition: background-color var(--theme-speed) ease, color var(--theme-speed) ease, transform 0.15s ease;
+      transition:
+        background-color var(--theme-speed) ease,
+        color var(--theme-speed) ease,
+        border-color var(--theme-speed) ease,
+        transform 0.15s ease;
     }
 
     .gear-btn:active { transform: scale(0.95); }
     .gear-btn:hover { background: var(--surface); }
 
-    /* ใช้สีจาก var โดยไม่ต้องสั่ง transition บน stroke/fill แยกทีละเส้น */
-    .logo-stroke { stroke: var(--ink); }
-    .logo-fill-bg { fill: var(--bg); }
+    .logo-stroke {
+      stroke: var(--ink);
+      transition: stroke var(--theme-speed) ease;
+    }
+    .logo-fill-bg {
+      fill: var(--bg);
+      transition: fill var(--theme-speed) ease;
+    }
 
     .hero-title {
       max-width: 820px;
       margin: 0 auto;
       padding: 12px 18px 22px;
       border-bottom: 1px solid var(--border);
+      transition: border-color var(--theme-speed) ease;
     }
 
     .studio-kicker {
@@ -157,6 +171,7 @@
       color: var(--muted);
       margin: 0 0 8px;
       text-align: left;
+      transition: color var(--theme-speed) ease;
     }
 
     .title-stack {
@@ -177,6 +192,7 @@
       line-height: 1.18;
       letter-spacing: -0.01em;
       color: var(--ink);
+      transition: color var(--theme-speed) ease;
     }
 
     .thai-subtitle {
@@ -186,6 +202,7 @@
       letter-spacing: 0.08em;
       color: var(--muted);
       line-height: 1.2;
+      transition: color var(--theme-speed) ease;
     }
 
     .logo-row {
@@ -206,6 +223,7 @@
       color: var(--muted);
       border-left: 2px solid var(--accent);
       padding-left: 8px;
+      transition: color var(--theme-speed) ease;
     }
 
     .menu-body {
@@ -221,7 +239,10 @@
       color: var(--muted);
       font-size: 14px;
       background: var(--surface);
-      transition: background-color var(--theme-speed) ease;
+      transition:
+        background-color var(--theme-speed) ease,
+        border-color var(--theme-speed) ease,
+        color var(--theme-speed) ease;
     }
 
     .scroll-spacer {
@@ -233,10 +254,12 @@
       color: var(--muted);
       font-size: 13px;
       background: var(--bg);
-      transition: background-color var(--theme-speed) ease;
+      transition:
+        background-color var(--theme-speed) ease,
+        border-color var(--theme-speed) ease,
+        color var(--theme-speed) ease;
     }
 
-    /* Drawer ตั้งค่า */
     .drawer-backdrop {
       position: fixed;
       inset: 0;
@@ -245,8 +268,7 @@
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
-      transition: opacity 0.25s ease, visibility 0.25s ease;
-      will-change: opacity;
+      transition: opacity 0.25s ease, visibility 0.25s ease, background-color var(--theme-speed) ease;
     }
 
     .drawer-backdrop.is-open {
@@ -271,7 +293,8 @@
       transition:
         transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
         visibility 0.28s linear,
-        background-color var(--theme-speed) ease;
+        background-color var(--theme-speed) ease,
+        border-color var(--theme-speed) ease;
       display: flex;
       flex-direction: column;
       padding-top: env(safe-area-inset-top);
@@ -290,6 +313,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      transition: border-color var(--theme-speed) ease;
     }
 
     .drawer-header h2 {
@@ -297,6 +321,7 @@
       font-size: 16px;
       font-weight: 700;
       color: var(--ink);
+      transition: color var(--theme-speed) ease;
     }
 
     .close-btn {
@@ -309,6 +334,10 @@
       font-size: 18px;
       line-height: 1;
       cursor: pointer;
+      transition:
+        background-color var(--theme-speed) ease,
+        color var(--theme-speed) ease,
+        border-color var(--theme-speed) ease;
     }
 
     .drawer-content {
@@ -329,7 +358,9 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      transition: background-color var(--theme-speed) ease;
+      transition:
+        background-color var(--theme-speed) ease,
+        border-color var(--theme-speed) ease;
     }
 
     .setting-label {
@@ -342,43 +373,32 @@
       font-size: 15px;
       font-weight: 700;
       color: var(--ink);
+      transition: color var(--theme-speed) ease;
     }
 
     .setting-label .desc {
       font-size: 12px;
       color: var(--muted);
+      transition: color var(--theme-speed) ease;
     }
 
-    /* สวิตช์ที่ใช้ opacity ซ้อน 2 เลเยอร์แทน transition บน linear-gradient */
     .sky-switch {
       position: relative;
       width: 78px;
       height: 40px;
       flex-shrink: 0;
       border-radius: 999px;
-      border: 1px solid rgba(0, 0, 0, 0.12);
+      border: 1px solid rgba(0, 0, 0, 0.08);
       padding: 0;
       cursor: pointer;
       overflow: hidden;
       background: linear-gradient(180deg, #69b8ff 0%, #c8e8ff 100%);
-    }
-
-    .sky-night-layer {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(180deg, #101628 0%, #24304f 100%);
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity var(--theme-speed) ease;
-      will-change: opacity;
-    }
-
-    [data-theme="dark"] .sky-night-layer {
-      opacity: 1;
+      transition: background 0.6s ease, border-color 0.6s ease;
     }
 
     [data-theme="dark"] .sky-switch {
-      border-color: rgba(255, 255, 255, 0.16);
+      background: linear-gradient(180deg, #101628 0%, #24304f 100%);
+      border-color: rgba(255, 255, 255, 0.14);
     }
 
     .sky-stars {
@@ -388,7 +408,6 @@
       opacity: 0;
       transform: translateY(6px);
       transition: opacity 0.55s ease, transform 0.55s ease;
-      will-change: opacity, transform;
     }
 
     [data-theme="dark"] .sky-stars {
@@ -419,7 +438,6 @@
       opacity: 1;
       transform: translateY(0);
       transition: opacity 0.45s ease, transform 0.55s ease;
-      will-change: opacity, transform;
     }
 
     [data-theme="dark"] .sky-clouds {
@@ -436,13 +454,12 @@
       border-radius: 50%;
       overflow: hidden;
       background: rgba(255, 255, 255, 0.2);
-      transform: translate3d(0, 0, 0);
+      transform: translateX(0);
       transition: transform 0.58s cubic-bezier(0.34, 1.35, 0.5, 1);
-      will-change: transform;
     }
 
     [data-theme="dark"] .sky-thumb {
-      transform: translate3d(38px, 0, 0);
+      transform: translateX(38px);
     }
 
     .celestial {
@@ -451,26 +468,25 @@
       display: grid;
       place-items: center;
       transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
-      will-change: transform, opacity;
     }
 
     .sun-orb {
-      transform: translate3d(0, 0, 0) scale(1);
+      transform: translateY(0) scale(1);
       opacity: 1;
     }
 
     .moon-orb {
-      transform: translate3d(0, 125%, 0) scale(0.7);
+      transform: translateY(125%) scale(0.7);
       opacity: 0;
     }
 
     [data-theme="dark"] .sun-orb {
-      transform: translate3d(0, 125%, 0) scale(0.7);
+      transform: translateY(125%) scale(0.7);
       opacity: 0;
     }
 
     [data-theme="dark"] .moon-orb {
-      transform: translate3d(0, 0, 0) scale(1);
+      transform: translateY(0) scale(1);
       opacity: 1;
     }
 
@@ -481,7 +497,10 @@
       background: var(--surface);
       color: var(--muted);
       font-size: 13px;
-      transition: background-color var(--theme-speed) ease;
+      transition:
+        background-color var(--theme-speed) ease,
+        border-color var(--theme-speed) ease,
+        color var(--theme-speed) ease;
     }
 
     @media (min-width: 900px) {
@@ -526,7 +545,7 @@
       <svg class="brand-logo" viewBox="0 0 48 48" fill="none" aria-label="โลโก้ Spicy Noodle Factory">
         <circle class="logo-fill-bg logo-stroke" cx="24" cy="24" r="21.5" stroke-width="2.4" />
         <path d="M11.5 25.5c0 7.4 5.6 11.5 12.5 11.5s12.5-4.1 12.5-11.5h-25Z" fill="#d93829" />
-        <path class="logo-stroke" d="M16.5 18.5c0-3 3.2-3.2 3.2-6.2M24 19.5c0-3.2 3.2-3.4 3.2-6.6M31.5 18.5c0-3 3.2-3.2 3.2-6.2" stroke-width="2.2" stroke-linecap="round" />
+        <path class="logo-stroke" d="M16.5 18.5c0-3 3.2-3.2 3.2-6.2M24 19.5c0-3 3.2-3.4 3.2-6.6M31.5 18.5c0-3 3.2-3.2 3.2-6.2" stroke-width="2.2" stroke-linecap="round" />
       </svg>
       <span class="logo-caption">SNF Emblem</span>
     </div>
@@ -555,7 +574,6 @@
         </div>
 
         <button id="theme-switch" class="sky-switch" type="button" role="switch" aria-checked="false" aria-label="สลับโหมดมืดและโหมดสว่าง">
-          <span class="sky-night-layer" aria-hidden="true"></span>
           <span class="sky-stars" aria-hidden="true">
             <span></span><span></span><span></span>
           </span>
