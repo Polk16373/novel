@@ -1,157 +1,295 @@
 <!DOCTYPE html>
-<html lang="th" data-theme="light">
+<html lang="th">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ตอนที่ 1: The Hidden Realm - Bound for the Realms</title>
-    <script>
-        try {
-            const t = localStorage.getItem("snf-theme");
-            if (t) document.documentElement.setAttribute("data-theme", t);
-            else if (window.matchMedia("(prefers-color-scheme: dark)").matches) document.documentElement.setAttribute("data-theme", "dark");
-        } catch (e) {}
-    </script>
-    <link href="https://googleapis.com" rel="stylesheet">
-    <style>
-        :root {
-            --bg: #ffffff; --text: #11161d; --body: #1f2328; --muted: #6c757d; --sub: #555e68;
-            --border: #e5e7eb; --btn-bg: #f3f4f6; --btn-hover: #e5e7eb; --next-bg: #11161d;
-            --next-text: #ffffff; --next-hover: #333c48; --drawer: #ffffff; --card: #f8f9fa;
-        }
-        [data-theme="dark"] {
-            --bg: #121417; --text: #f1f3f5; --body: #d8dee4; --muted: #9ba3ab; --sub: #adb5bd;
-            --border: #2b3036; --btn-bg: #212529; --btn-hover: #2c3136; --next-bg: #f1f3f5;
-            --next-text: #11161d; --next-hover: #dee2e6; --drawer: #181b1f; --card: #212529;
-        }
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        body { font-family: 'Kanit', sans-serif; background: var(--bg); color: var(--text); line-height: 1.8; padding-bottom: 60px; transition: background 0.25s, color 0.25s; }
-        .top-bar { width: 100%; padding: 16px 24px; display: flex; align-items: center; justify-content: space-between; }
-        .brand-mini { text-decoration: none; color: inherit; transition: opacity 0.2s; }
-        .brand-mini:hover { opacity: 0.7; }
-        .brand-studio { font-family: 'Montserrat', sans-serif; font-size: 0.65rem; color: var(--muted); line-height: 1.2; }
-        .brand-title-en { font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 0.95rem; line-height: 1.1; }
-        .brand-title-th { font-size: 0.7rem; color: var(--sub); text-align: right; line-height: 1.1; }
-        .settings-btn { width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--border); background: var(--bg); color: var(--text); display: flex; align-items: center; justify-content: center; cursor: pointer; transition: background 0.2s, transform 0.2s; }
-        .settings-btn:hover { background: var(--btn-bg); transform: rotate(30deg); }
-        .chapter-header { width: 100%; max-width: 720px; margin: 24px auto 0; padding: 0 20px; }
-        .header-box { max-width: 440px; margin: 0 auto; }
-        .chapter-number { font-size: 0.9rem; color: var(--muted); margin-bottom: 2px; }
-        .chapter-title-en { font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: clamp(1.75rem, 6.5vw, 2.4rem); text-align: center; line-height: 1.15; letter-spacing: -0.5px; }
-        .chapter-title-th { font-size: clamp(0.95rem, 3.5vw, 1.1rem); color: var(--sub); text-align: right; margin-top: 2px; }
-        .divider-row { display: flex; align-items: center; gap: 10px; margin-top: 14px; padding-bottom: 18px; border-bottom: 1px solid var(--border); }
-        .mini-logo { width: 28px; height: 28px; flex-shrink: 0; }
-        .divider-tag { font-family: 'Montserrat', sans-serif; font-size: 0.7rem; color: var(--muted); border-left: 1px solid var(--border); padding-left: 10px; }
-        .novel-content { width: 100%; max-width: 720px; margin: 32px auto; padding: 0 22px; font-size: clamp(1.05rem, 4vw, 1.15rem); font-weight: 300; color: var(--body); }
-        .novel-content p { margin-bottom: 1.4em; text-indent: 1.8em; }
-        .chapter-nav { width: 100%; max-width: 720px; margin: 48px auto 0; padding: 24px 20px 0; border-top: 1px solid var(--border); display: flex; gap: 12px; }
-        .nav-btn { flex: 1; text-align: center; padding: 12px 16px; border-radius: 8px; text-decoration: none; font-size: 0.95rem; transition: 0.2s; }
-        .btn-home { background: var(--btn-bg); color: var(--text); }
-        .btn-home:hover { background: var(--btn-hover); }
-        .btn-next { background: var(--next-bg); color: var(--next-text); }
-        .btn-next:hover { background: var(--next-hover); }
-        .drawer-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.45); opacity: 0; visibility: hidden; transition: 0.25s; z-index: 998; }
-        .drawer-backdrop.is-open { opacity: 1; visibility: visible; }
-        .settings-drawer { position: fixed; top: 0; right: 0; width: min(320px, 85vw); height: 100vh; background: var(--drawer); box-shadow: -4px 0 24px rgba(0,0,0,0.15); transform: translateX(100%); transition: transform 0.28s cubic-bezier(0.22,1,0.36,1); z-index: 999; padding: 20px; display: flex; flex-direction: column; gap: 16px; }
-        .settings-drawer.is-open { transform: translateX(0); }
-        .drawer-header { display: flex; align-items: center; justify-content: space-between; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
-        .drawer-title { font-size: 1.05rem; font-weight: 700; }
-        .close-btn { width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--border); background: transparent; color: var(--text); cursor: pointer; display: flex; align-items: center; justify-content: center; }
-        .close-btn:hover { background: var(--btn-bg); }
-        .setting-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; display: flex; align-items: center; justify-content: space-between; }
-        .setting-info h4 { font-size: 0.95rem; font-weight: 700; }
-        .setting-info span { font-size: 0.8rem; color: var(--muted); }
-        .theme-toggle { width: 56px; height: 30px; border-radius: 999px; border: none; background: linear-gradient(135deg, #60b8ff, #9ad4ff); position: relative; cursor: pointer; transition: 0.3s; flex-shrink: 0; }
-        [data-theme="dark"] .theme-toggle { background: linear-gradient(135deg, #1e293b, #0f172a); }
-        .theme-toggle::after { content: ""; position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 50%; background: #fff; box-shadow: 0 2px 4px rgba(0,0,0,0.2); transition: 0.25s; }
-        [data-theme="dark"] .theme-toggle::after { transform: translateX(26px); }
-        .future-note { border: 1px dashed var(--border); border-radius: 12px; padding: 14px; text-align: center; font-size: 0.82rem; color: var(--muted); }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>ตอนที่ 1: The Hidden Realm — Bound for the Realms</title>
+  <script>
+    (function () {
+      try {
+        const saved = localStorage.getItem("snf-theme");
+        const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.setAttribute("data-theme", saved || (prefersDark ? "dark" : "light"));
+      } catch (e) {}
+    })();
+  </script>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f7f7f9;
+      --ink: #141418;
+      --body-ink: #1f2328;
+      --muted: #666873;
+      --border: #e5e5ea;
+      --accent: #d93829;
+      --topbar-bg: rgba(255, 255, 255, 0.92);
+      --backdrop: rgba(15, 17, 21, 0.42);
+      --header-h: 58px;
+      --theme-speed: 0.6s;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0f1115;
+      --surface: #181b22;
+      --ink: #f4f5f7;
+      --body-ink: #d8dee4;
+      --muted: #9da3b4;
+      --border: #2a2f3c;
+      --topbar-bg: rgba(15, 17, 21, 0.92);
+      --backdrop: rgba(0, 0, 0, 0.62);
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Sarabun", system-ui, -apple-system, "Segoe UI", sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      transition: background-color var(--theme-speed) ease, color var(--theme-speed) ease;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      height: var(--header-h);
+      padding: 0 16px;
+      padding-top: env(safe-area-inset-top);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--topbar-bg);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid transparent;
+      transition: background-color var(--theme-speed) ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .topbar.is-scrolled { border-bottom-color: var(--border); box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08); }
+
+    .brand-link { display: flex; align-items: center; gap: 9px; text-decoration: none; color: inherit; min-width: 0; transition: opacity 0.2s ease; }
+    .brand-link:hover { opacity: 0.75; }
+    .brand-text { display: flex; flex-direction: column; line-height: 1.15; min-width: 0; }
+    .brand-text .sub { font-size: 9px; letter-spacing: 0.06em; color: var(--muted); transition: color var(--theme-speed) ease; }
+    .brand-text .main { font-size: 14px; font-weight: 800; color: var(--ink); transition: color var(--theme-speed) ease; }
+    .brand-text .th { font-size: 9px; color: var(--muted); text-align: right; transition: color var(--theme-speed) ease; }
+
+    .gear-btn {
+      width: 42px; height: 42px; flex-shrink: 0; display: grid; place-items: center;
+      background: var(--bg); color: var(--ink); border: 1px solid var(--border); border-radius: 999px; cursor: pointer;
+      transition: background-color var(--theme-speed) ease, color var(--theme-speed) ease, border-color var(--theme-speed) ease, transform 0.15s ease;
+    }
+    .gear-btn:active { transform: scale(0.95); }
+    .gear-btn:hover { background: var(--surface); }
+
+    .logo-stroke { stroke: var(--ink); transition: stroke var(--theme-speed) ease; }
+    .logo-fill-bg { fill: var(--bg); transition: fill var(--theme-speed) ease; }
+
+    .hero-title { max-width: 820px; margin: 0 auto; padding: 16px 18px 22px; border-bottom: 1px solid var(--border); transition: border-color var(--theme-speed) ease; }
+    .studio-kicker { font-size: 13px; letter-spacing: 0.04em; color: var(--muted); margin: 0 0 8px; text-align: left; transition: color var(--theme-speed) ease; }
+    .title-stack { display: flex; justify-content: center; margin-bottom: 14px; }
+    .title-box { display: inline-flex; flex-direction: column; }
+    .series-title { margin: 0; font-size: clamp(26px, 6.5vw, 40px); font-weight: 800; line-height: 1.18; letter-spacing: -0.01em; color: var(--ink); transition: color var(--theme-speed) ease; }
+    .thai-subtitle { align-self: flex-end; margin: 6px 0 0; font-size: 13px; letter-spacing: 0.06em; color: var(--muted); line-height: 1.2; transition: color var(--theme-speed) ease; }
+    .logo-row { display: flex; align-items: center; gap: 10px; }
+    .brand-logo { width: 38px; height: 38px; display: block; }
+    .logo-caption { font-size: 11px; color: var(--muted); border-left: 2px solid var(--accent); padding-left: 8px; transition: color var(--theme-speed) ease; }
+
+    .novel-body { max-width: 760px; margin: 0 auto; padding: 28px 20px 80px; font-size: clamp(16px, 4.2vw, 18px); line-height: 1.85; color: var(--body-ink); transition: color var(--theme-speed) ease; }
+    .novel-body p { margin: 0 0 1.4em; text-indent: 1.8em; }
+    .chapter-nav { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--border); display: flex; gap: 12px; transition: border-color var(--theme-speed) ease; }
+    .nav-btn { flex: 1; text-align: center; padding: 13px 16px; border-radius: 12px; text-decoration: none; font-size: 15px; font-weight: 600; transition: background-color var(--theme-speed) ease, color var(--theme-speed) ease, border-color 0.2s ease, transform 0.15s ease; }
+    .nav-btn:active { transform: scale(0.98); }
+    .btn-home { background: var(--surface); color: var(--ink); border: 1px solid var(--border); }
+    .btn-home:hover { border-color: var(--accent); }
+    .btn-next { background: var(--ink); color: var(--bg); }
+    .btn-next:hover { opacity: 0.88; }
+    .drawer-backdrop {
+      position: fixed; inset: 0; z-index: 90; background: var(--backdrop);
+      opacity: 0; visibility: hidden; pointer-events: none;
+      transition: opacity 0.25s ease, visibility 0.25s ease, background-color var(--theme-speed) ease;
+    }
+    .drawer-backdrop.is-open { opacity: 1; visibility: visible; pointer-events: auto; }
+
+    .settings-drawer {
+      position: fixed; top: 0; right: 0; bottom: 0; z-index: 100; width: min(88vw, 370px);
+      background: var(--bg); border-left: 1px solid var(--border); box-shadow: -12px 0 36px rgba(0, 0, 0, 0.22);
+      transform: translateX(100%); visibility: hidden; will-change: transform;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.28s linear, background-color var(--theme-speed) ease, border-color var(--theme-speed) ease;
+      display: flex; flex-direction: column; padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inset-bottom);
+    }
+    .settings-drawer.is-open { transform: translateX(0); visibility: visible; }
+
+    .drawer-header { height: var(--header-h); padding: 0 16px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; transition: border-color var(--theme-speed) ease; }
+    .drawer-header h2 { margin: 0; font-size: 16px; font-weight: 700; color: var(--ink); }
+    .close-btn { width: 36px; height: 36px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--ink); font-size: 18px; line-height: 1; cursor: pointer; }
+    .drawer-content { padding: 18px 16px; overflow-y: auto; flex: 1; display: flex; flex-direction: column; gap: 14px; }
+
+    .setting-card {
+      padding: 14px 16px; border: 1px solid var(--border); border-radius: 14px; background: var(--surface);
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      transition: background-color var(--theme-speed) ease, border-color var(--theme-speed) ease;
+    }
+    .setting-label { display: flex; flex-direction: column; gap: 2px; }
+    .setting-label .title { font-size: 15px; font-weight: 700; color: var(--ink); }
+    .setting-label .desc { font-size: 12px; color: var(--muted); }
+
+    .sky-switch {
+      position: relative; width: 78px; height: 40px; flex-shrink: 0; border-radius: 999px;
+      border: 1px solid rgba(0, 0, 0, 0.08); padding: 0; cursor: pointer; overflow: hidden;
+      background: linear-gradient(180deg, #69b8ff 0%, #c8e8ff 100%);
+      transition: background 0.6s ease, border-color 0.6s ease;
+    }
+    [data-theme="dark"] .sky-switch { background: linear-gradient(180deg, #101628 0%, #24304f 100%); border-color: rgba(255, 255, 255, 0.14); }
+
+    .sky-stars { position: absolute; inset: 0; pointer-events: none; opacity: 0; transform: translateY(6px); transition: opacity 0.55s ease, transform 0.55s ease; }
+    [data-theme="dark"] .sky-stars { opacity: 1; transform: translateY(0); }
+    .sky-stars span { position: absolute; width: 2px; height: 2px; border-radius: 50%; background: #fff; }
+    .sky-stars span:nth-child(1) { top: 9px; left: 14px; }
+    .sky-stars span:nth-child(2) { top: 21px; left: 22px; width: 3px; height: 3px; }
+    .sky-stars span:nth-child(3) { top: 12px; left: 32px; }
+
+    .sky-clouds {
+      position: absolute; right: 10px; bottom: 8px; width: 24px; height: 10px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.9); pointer-events: none; opacity: 1; transform: translateY(0);
+      transition: opacity 0.45s ease, transform 0.55s ease;
+    }
+    [data-theme="dark"] .sky-clouds { opacity: 0; transform: translateY(12px); }
+
+    .sky-thumb {
+      position: absolute; top: 4px; left: 4px; width: 30px; height: 30px; border-radius: 50%; overflow: hidden;
+      background: rgba(255, 255, 255, 0.2); transform: translateX(0);
+      transition: transform 0.58s cubic-bezier(0.34, 1.35, 0.5, 1);
+    }
+    [data-theme="dark"] .sky-thumb { transform: translateX(38px); }
+
+    .celestial { position: absolute; inset: 0; display: grid; place-items: center; transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease; }
+    .sun-orb { transform: translateY(0) scale(1); opacity: 1; }
+    .moon-orb { transform: translateY(125%) scale(0.7); opacity: 0; }
+    [data-theme="dark"] .sun-orb { transform: translateY(125%) scale(0.7); opacity: 0; }
+    [data-theme="dark"] .moon-orb { transform: translateY(0) scale(1); opacity: 1; }
+
+    .setting-placeholder { padding: 14px; border: 1px dashed var(--border); border-radius: 12px; background: var(--surface); color: var(--muted); font-size: 13px; }
+
+    @media (min-width: 900px) {
+      .topbar { padding: 0 28px; }
+      .hero-title { padding: 18px 28px 26px; }
+      .novel-body { padding: 36px 28px 100px; }
+    }
+  </style>
 </head>
 <body>
-    <nav class="top-bar">
-        <a href="index.html" class="brand-mini">
-            <div class="brand-studio">Spicy Noodle Factory</div>
-            <div class="brand-title-en">Bound for the Realms</div>
-            <div class="brand-title-th">สู่ห้วงนครา</div>
-        </a>
-        <button id="open-settings" class="settings-btn" aria-label="ตั้งค่า" aria-expanded="false">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-        </button>
+  <header id="topbar" class="topbar">
+    <a href="index.html" class="brand-link" aria-label="กลับหน้าหลัก Bound for the Realms">
+      <div class="brand-text">
+        <span class="sub">Spicy Noodle Factory</span>
+        <span class="main">Bound for the Realms</span>
+        <span class="th">สู่ห้วงนครา</span>
+      </div>
+    </a>
+    <button id="open-settings" class="gear-btn" type="button" aria-label="เปิดการตั้งค่า" aria-expanded="false" aria-controls="settings-drawer">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="3" />
+        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+      </svg>
+    </button>
+  </header>
+
+  <section class="hero-title">
+    <p class="studio-kicker">ตอนที่ 1</p>
+    <div class="title-stack">
+      <div class="title-box">
+        <h1 class="series-title">The Hidden Realm</h1>
+        <p class="thai-subtitle">ดินแดนลับแล</p>
+      </div>
+    </div>
+    <div class="logo-row">
+      <svg class="brand-logo" viewBox="0 0 48 48" fill="none" aria-label="โลโก้ Spicy Noodle Factory">
+        <circle class="logo-fill-bg logo-stroke" cx="24" cy="24" r="21.5" stroke-width="2.4" />
+        <path d="M11.5 25.5c0 7.4 5.6 11.5 12.5 11.5s12.5-4.1 12.5-11.5h-25Z" fill="#d93829" />
+        <path class="logo-stroke" d="M16.5 18.5c0-3 3.2-3.2 3.2-6.2M24 19.5c0-3 3.2-3.4 3.2-6.6M31.5 18.5c0-3 3.2-3.2 3.2-6.2" stroke-width="2.2" stroke-linecap="round" />
+      </svg>
+      <span class="logo-caption">SNF Emblem</span>
+    </div>
+  </section>
+
+  <main class="novel-body">
+    <p>วางเนื้อหานิยายย่อหน้าที่ 1 ของคุณตรงนี้ได้เลยครับ สามารถก๊อปปี้แท็ก &lt;p&gt;...&lt;/p&gt; เพิ่มได้ตามจำนวนย่อหน้าที่มี</p>
+    <p>วางเนื้อหานิยายย่อหน้าที่ 2 ตรงนี้ ระบบจะจัดย่อหน้าและระยะห่างระหว่างบรรทัดให้อ่านง่ายทั้งบนจอมือถือและคอมพิวเตอร์อัตโนมัติ</p>
+    <nav class="chapter-nav">
+      <a href="index.html" class="nav-btn btn-home">กลับหน้าหลัก</a>
+      <a href="chapter1-2.html" class="nav-btn btn-next">ตอนถัดไป &rarr;</a>
     </nav>
+  </main>
 
-    <header class="chapter-header">
-        <div class="header-box">
-            <div class="chapter-number">ตอนที่ 1</div>
-            <h1 class="chapter-title-en">The Hidden Realm</h1>
-            <div class="chapter-title-th">ดินแดนลับแล</div>
+  <div id="drawer-backdrop" class="drawer-backdrop"></div>
+  <aside id="settings-drawer" class="settings-drawer" aria-label="ตั้งค่า">
+    <div class="drawer-header">
+      <h2>ตั้งค่า</h2>
+      <button id="close-settings" class="close-btn" type="button" aria-label="ปิดการตั้งค่า">&times;</button>
+    </div>
+    <div id="settings-slots" class="drawer-content">
+      <div class="setting-card">
+        <div class="setting-label">
+          <span class="title">โหมดการแสดงผล</span>
+          <span id="theme-status" class="desc">โหมดสว่าง</span>
         </div>
-        <div class="divider-row">
-            <div class="mini-logo">
-                <svg viewBox="0 0 100 100" width="100%" height="100%" xmlns="http://w3.org">
-                    <circle cx="50" cy="50" r="44" fill="none" stroke="currentColor" stroke-width="6"/>
-                    <path d="M 38 38 L 41 27 M 49 38 L 52 27 M 60 38 L 63 27" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"/>
-                    <path d="M 27 49 L 73 49 A 23 23 0 0 1 27 49 Z" fill="#d93829"/>
-                </svg>
-            </div>
-            <span class="divider-tag">SNF Emblem</span>
-        </div>
-    </header>
+        <button id="theme-switch" class="sky-switch" type="button" role="switch" aria-checked="false" aria-label="สลับโหมดมืดและโหมดสว่าง">
+          <span class="sky-stars" aria-hidden="true"><span></span><span></span><span></span></span>
+          <span class="sky-clouds" aria-hidden="true"></span>
+          <span class="sky-thumb" aria-hidden="true">
+            <span class="celestial sun-orb">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <circle cx="12" cy="12" r="5.5" fill="#ffd93b" />
+                <path d="M12 2.5v2.3M12 19.2v2.3M2.5 12h2.3M19.2 12h2.3M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6" stroke="#ffd93b" stroke-width="2" stroke-linecap="round" />
+              </svg>
+            </span>
+            <span class="celestial moon-orb">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                <path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z" fill="#f4f1c9" />
+              </svg>
+            </span>
+          </span>
+        </button>
+      </div>
+      <div class="setting-placeholder">ยังมีตั้งค่าให้เพิ่มเติมในอนาคต</div>
+    </div>
+  </aside>
 
-    <main class="novel-content">
-        <p>วางเนื้อหานิยายย่อหน้าที่ 1 ของคุณตรงนี้ได้เลยครับ สามารถก๊อปปี้แท็ก &lt;p&gt;...&lt;/p&gt; เพิ่มได้ตามจำนวนย่อหน้าที่มี</p>
-        <p>วางเนื้อหานิยายย่อหน้าที่ 2 ตรงนี้ ระบบจะจัดย่อหน้าและระยะห่างระหว่างบรรทัดให้อ่านง่ายทั้งบนจอมือถือและคอมพิวเตอร์อัตโนมัติ</p>
-    </main>
-
-    <footer class="chapter-nav">
-        <a href="index.html" class="nav-btn btn-home">กลับหน้าหลัก</a>
-        <a href="chapter1-2.html" class="nav-btn btn-next">ตอนถัดไป &rarr;</a>
-    </footer>
-
-    <div id="drawer-backdrop" class="drawer-backdrop"></div>
-    <aside id="settings-drawer" class="settings-drawer" aria-label="ตั้งค่า">
-        <div class="drawer-header">
-            <span class="drawer-title">ตั้งค่า</span>
-            <button id="close-settings" class="close-btn" aria-label="ปิด">&times;</button>
-        </div>
-        <div class="setting-card">
-            <div class="setting-info">
-                <h4>โหมดการแสดงผล</h4>
-                <span id="theme-status">โหมดสว่าง</span>
-            </div>
-            <button id="theme-switch" class="theme-toggle" role="switch" aria-checked="false" aria-label="สลับโหมดมืดสว่าง"></button>
-        </div>
-        <div class="future-note">ยังมีตั้งค่าให้เพิ่มเติมในอนาคต</div>
-    </aside>
-
-    <script>
-        const root = document.documentElement, themeSwitch = document.getElementById("theme-switch"), themeStatus = document.getElementById("theme-status");
-        function applyTheme(theme, save = true) {
-            root.setAttribute("data-theme", theme);
-            const isDark = theme === "dark";
-            themeSwitch.setAttribute("aria-checked", String(isDark));
-            themeStatus.textContent = isDark ? "โหมดมืด" : "โหมดสว่าง";
-            if (save) try { localStorage.setItem("snf-theme", theme); } catch (e) {}
-        }
-        applyTheme(root.getAttribute("data-theme") || "light", false);
-        themeSwitch.addEventListener("click", () => applyTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark", true));
-        if (window.matchMedia) {
-            window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", (e) => {
-                try { if (!localStorage.getItem("snf-theme")) applyTheme(e.matches ? "dark" : "light", false); } catch (err) {}
-            });
-        }
-        const openBtn = document.getElementById("open-settings"), closeBtn = document.getElementById("close-settings"), drawer = document.getElementById("settings-drawer"), backdrop = document.getElementById("drawer-backdrop");
-        function setDrawerOpen(open) {
-            drawer.classList.toggle("is-open", open);
-            backdrop.classList.toggle("is-open", open);
-            openBtn.setAttribute("aria-expanded", String(open));
-            drawer.inert = !open;
-            document.body.style.overflow = open ? "hidden" : "";
-        }
-        drawer.inert = true;
-        openBtn.addEventListener("click", () => setDrawerOpen(true));
-        closeBtn.addEventListener("click", () => setDrawerOpen(false));
-        backdrop.addEventListener("click", () => setDrawerOpen(false));
-        document.addEventListener("keydown", (e) => { if (e.key === "Escape" && drawer.classList.contains("is-open")) setDrawerOpen(false); });
-    </script>
+  <script>
+    const root = document.documentElement, themeSwitch = document.getElementById("theme-switch"), themeStatus = document.getElementById("theme-status");
+    function applyTheme(theme, save = true) {
+      root.setAttribute("data-theme", theme);
+      const isDark = theme === "dark";
+      themeSwitch.setAttribute("aria-checked", String(isDark));
+      themeStatus.textContent = isDark ? "โหมดมืด" : "โหมดสว่าง";
+      if (save) try { localStorage.setItem("snf-theme", theme); } catch (e) {}
+    }
+    applyTheme(root.getAttribute("data-theme") || "light", false);
+    themeSwitch.addEventListener("click", () => applyTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark", true));
+    if (window.matchMedia) {
+      window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", (e) => {
+        try { if (!localStorage.getItem("snf-theme")) applyTheme(e.matches ? "dark" : "light", false); } catch (err) {}
+      });
+    }
+    const topbar = document.getElementById("topbar");
+    window.addEventListener("scroll", () => topbar.classList.toggle("is-scrolled", window.scrollY > 10), { passive: true });
+    const openBtn = document.getElementById("open-settings"), closeBtn = document.getElementById("close-settings"), drawer = document.getElementById("settings-drawer"), backdrop = document.getElementById("drawer-backdrop");
+    function setDrawerOpen(open) {
+      drawer.classList.toggle("is-open", open);
+      backdrop.classList.toggle("is-open", open);
+      openBtn.setAttribute("aria-expanded", String(open));
+      drawer.inert = !open;
+      document.body.style.overflow = open ? "hidden" : "";
+    }
+    drawer.inert = true;
+    openBtn.addEventListener("click", () => setDrawerOpen(true));
+    closeBtn.addEventListener("click", () => setDrawerOpen(false));
+    backdrop.addEventListener("click", () => setDrawerOpen(false));
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && drawer.classList.contains("is-open")) setDrawerOpen(false); });
+  </script>
 </body>
 </html>
