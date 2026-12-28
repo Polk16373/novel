@@ -27,7 +27,6 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    /* แถบด้านบนคงที่: เก็บปุ่มฟันเฟืองมุมขวาบน + ชื่อ/โลโก้ย่อตอนเลื่อน */
     .topbar {
       position: sticky;
       top: 0;
@@ -116,7 +115,6 @@
     .gear-btn:active { transform: scale(0.95); }
     .gear-btn:hover { background: var(--surface); }
 
-    /* ส่วนที่ 1: ชื่อเรื่องหลักด้านบนสุด */
     .hero-title {
       max-width: 820px;
       margin: 0 auto;
@@ -129,7 +127,7 @@
       letter-spacing: 0.08em;
       color: var(--muted);
       margin: 0 0 8px;
-      text-align: center;
+      text-align: left;
     }
 
     .title-stack {
@@ -180,7 +178,6 @@
       padding-left: 8px;
     }
 
-    /* พื้นที่รอส่วนที่ 3 และ 4 */
     .menu-body {
       max-width: 820px;
       margin: 0 auto;
@@ -196,7 +193,6 @@
       background: var(--surface);
     }
 
-    /* กล่องเผื่อความสูงชั่วคราวเพื่อลองเลื่อนดูแถบย่อด้านบน */
     .scroll-spacer {
       margin-top: 20px;
       min-height: 75vh;
@@ -208,7 +204,6 @@
       background: var(--bg);
     }
 
-    /* ส่วนที่ 2: หน้าต่างตั้งค่าสไลด์จากด้านขวา */
     .drawer-backdrop {
       position: fixed;
       inset: 0;
@@ -333,7 +328,7 @@
       <svg class="brand-logo" viewBox="0 0 48 48" fill="none" aria-label="โลโก้ Spicy Noodle Factory">
         <circle cx="24" cy="24" r="21.5" fill="#ffffff" stroke="#141418" stroke-width="2.4" />
         <path d="M11.5 25.5c0 7.4 5.6 11.5 12.5 11.5s12.5-4.1 12.5-11.5h-25Z" fill="#d93829" />
-        <path d="M16.5 18.5c0-3 3.2-3.2 3.2-6.2M24 19.5c0-3.2 3.2-3.4 3.2-6.6M31.5 18.5c0-3 3.2-3.2 3.2-6.2" stroke="#141418" stroke-width="2.2" stroke-linecap="round" />
+        <path d="M16.5 18.5c0-3 3.2-3.2 3.2-6.2M24 19.5c0-3 3.2-3.4 3.2-6.6M31.5 18.5c0-3 3.2-3.2 3.2-6.2" stroke="#141418" stroke-width="2.2" stroke-linecap="round" />
       </svg>
       <span class="logo-caption">SNF Emblem</span>
     </div>
