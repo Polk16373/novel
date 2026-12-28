@@ -244,10 +244,24 @@
     }
 
     .chapter-btn {
+      position: relative;
       width: 100%;
-      padding: 16px 18px;
-      background: transparent;
-      color: var(--ink);
+      padding: 18px 18px;
+      background-color: #9e1111;
+      background-image:
+        linear-gradient(
+          90deg,
+          rgba(20, 4, 4, 0.12) 0%,
+          rgba(158, 17, 17, 0.55) 42%,
+          rgba(158, 17, 17, 0.96) 78%,
+          #9e1111 100%
+        ),
+        url("./images/blacksun.png");
+      background-repeat: no-repeat;
+      background-position: left -18px center;
+      background-size: auto 155%;
+      color: #ffffff;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.65);
       border: 0;
       display: flex;
       align-items: center;
@@ -257,11 +271,11 @@
       font-weight: 700;
       cursor: pointer;
       text-align: left;
-      transition: color var(--theme-speed) ease, background-color 0.2s ease;
+      transition: filter 0.2s ease;
     }
 
     .chapter-btn:hover {
-      background: rgba(217, 56, 41, 0.05);
+      filter: brightness(1.04);
     }
 
     .chapter-meta {
@@ -273,8 +287,7 @@
     .chapter-count {
       font-size: 12px;
       font-weight: 500;
-      color: var(--muted);
-      transition: color var(--theme-speed) ease;
+      color: rgba(255, 255, 255, 0.92);
     }
 
     .chapter-chevron {
@@ -282,16 +295,15 @@
       height: 20px;
       display: grid;
       place-items: center;
-      color: var(--muted);
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), color var(--theme-speed) ease;
+      color: rgba(255, 255, 255, 0.92);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), color 0.2s ease;
     }
 
     .chapter-group.is-open .chapter-chevron {
       transform: rotate(180deg);
-      color: var(--accent);
+      color: #ffd93b;
     }
 
-    /* พับ/กางรายการตอนด้วย grid-template-rows */
     .episode-drawer {
       display: grid;
       grid-template-rows: 0fr;
@@ -308,7 +320,7 @@
       }
       .chapter-group:hover .chapter-chevron {
         transform: rotate(180deg);
-        color: var(--accent);
+        color: #ffd93b;
       }
     }
 
@@ -800,7 +812,6 @@
       }
     });
 
-    // กดเปิด-ปิดรายการตอนบนมือถือ/แท็บเล็ต
     const chapterGroup = document.getElementById("chapter-1");
     const chapterBtn = chapterGroup.querySelector(".chapter-btn");
 
