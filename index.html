@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Bound for the Realms — Spicy Noodle Factory</title>
   <script>
-    // เช็กค่าที่เคยบันทึกไว้ หรืออิงตามโหมดระบบก่อนหน้าเว็บจะวาดเฟรมแรก (กันแฟลชสีขาว)
     (function () {
       try {
         const saved = localStorage.getItem("snf-theme");
@@ -149,7 +148,6 @@
     .gear-btn:active { transform: scale(0.95); }
     .gear-btn:hover { background: var(--surface); }
 
-    /* สีเส้นโลโก้ปรับตามโหมดสว่าง/มืด */
     .logo-stroke {
       stroke: var(--ink);
       transition: stroke var(--theme-speed) ease;
@@ -266,15 +264,17 @@
     .drawer-backdrop {
       position: fixed;
       inset: 0;
-      z-index: 60;
+      z-index: 90;
       background: var(--backdrop);
       opacity: 0;
+      visibility: hidden;
       pointer-events: none;
-      transition: opacity 0.25s ease, background-color var(--theme-speed) ease;
+      transition: opacity 0.25s ease, visibility 0.25s ease, background-color var(--theme-speed) ease;
     }
 
     .drawer-backdrop.is-open {
       opacity: 1;
+      visibility: visible;
       pointer-events: auto;
     }
 
@@ -283,14 +283,17 @@
       top: 0;
       right: 0;
       bottom: 0;
-      z-index: 70;
+      z-index: 100;
       width: min(88vw, 370px);
       background: var(--bg);
       border-left: 1px solid var(--border);
-      box-shadow: -12px 0 36px rgba(0, 0, 0, 0.16);
+      box-shadow: -12px 0 36px rgba(0, 0, 0, 0.22);
       transform: translateX(100%);
+      visibility: hidden;
+      will-change: transform;
       transition:
         transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+        visibility 0.28s linear,
         background-color var(--theme-speed) ease,
         border-color var(--theme-speed) ease;
       display: flex;
@@ -301,6 +304,7 @@
 
     .settings-drawer.is-open {
       transform: translateX(0);
+      visibility: visible;
     }
 
     .drawer-header {
@@ -346,7 +350,6 @@
       gap: 14px;
     }
 
-    /* การ์ดตั้งค่าโหมดมืด/สว่าง */
     .setting-card {
       padding: 14px 16px;
       border: 1px solid var(--border);
@@ -380,7 +383,6 @@
       transition: color var(--theme-speed) ease;
     }
 
-    /* สวิตช์พระอาทิตย์ / ดวงจันทร์ พร้อมอนิเมชั่นขึ้น-ตก */
     .sky-switch {
       position: relative;
       width: 78px;
@@ -400,7 +402,6 @@
       border-color: rgba(255, 255, 255, 0.14);
     }
 
-    /* ดวงดาวเล็ก ๆ ในโหมดมืด */
     .sky-stars {
       position: absolute;
       inset: 0;
@@ -426,7 +427,6 @@
     .sky-stars span:nth-child(2) { top: 21px; left: 22px; width: 3px; height: 3px; }
     .sky-stars span:nth-child(3) { top: 12px; left: 32px; }
 
-    /* เมฆเล็ก ๆ ในโหมดสว่าง */
     .sky-clouds {
       position: absolute;
       right: 10px;
@@ -446,7 +446,6 @@
       transform: translateY(12px);
     }
 
-    /* ตัวปุ่มเลื่อน (Thumb) ที่ซ่อนอนิเมชั่นพระอาทิตย์ขึ้น / ดวงจันทร์ขึ้น */
     .sky-thumb {
       position: absolute;
       top: 4px;
@@ -472,7 +471,6 @@
       transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
     }
 
-    /* ตอนโหมดสว่าง: พระอาทิตย์ลอยอยู่ตรงกลาง / ดวงจันทร์จมอยู่ด้านล่าง */
     .sun-orb {
       transform: translateY(0) scale(1);
       opacity: 1;
@@ -483,7 +481,6 @@
       opacity: 0;
     }
 
-    /* ตอนโหมดมืด: พระอาทิตย์ตกลงล่าง / ดวงจันทร์ลอยขึ้นมาจากด้านล่าง */
     [data-theme="dark"] .sun-orb {
       transform: translateY(125%) scale(0.7);
       opacity: 0;
@@ -549,7 +546,7 @@
       <svg class="brand-logo" viewBox="0 0 48 48" fill="none" aria-label="โลโก้ Spicy Noodle Factory">
         <circle class="logo-fill-bg logo-stroke" cx="24" cy="24" r="21.5" stroke-width="2.4" />
         <path d="M11.5 25.5c0 7.4 5.6 11.5 12.5 11.5s12.5-4.1 12.5-11.5h-25Z" fill="#d93829" />
-        <path class="logo-stroke" d="M16.5 18.5c0-3 3.2-3.2 3.2-6.2M24 19.5c0-3.2 3.2-3.4 3.2-6.6M31.5 18.5c0-3 3.2-3.2 3.2-6.2" stroke-width="2.2" stroke-linecap="round" />
+        <path class="logo-stroke" d="M16.5 18.5c0-3 3.2-3.2 3.2-6.2M24 19.5c0-3 3.2-3.4 3.2-6.6M31.5 18.5c0-3 3.2-3.2 3.2-6.2" stroke-width="2.2" stroke-linecap="round" />
       </svg>
       <span class="logo-caption">SNF Emblem</span>
     </div>
@@ -564,8 +561,8 @@
     </div>
   </main>
 
-  <div id="drawer-backdrop" class="drawer-backdrop" aria-hidden="true"></div>
-  <aside id="settings-drawer" class="settings-drawer" aria-label="ตั้งค่า" aria-hidden="true">
+  <div id="drawer-backdrop" class="drawer-backdrop"></div>
+  <aside id="settings-drawer" class="settings-drawer" aria-label="ตั้งค่า">
     <div class="drawer-header">
       <h2>ตั้งค่า</h2>
       <button id="close-settings" class="close-btn" type="button" aria-label="ปิดการตั้งค่า">&times;</button>
@@ -591,4 +588,90 @@
             </span>
             <span class="celestial moon-orb">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-                <path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 1
+                <path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z" fill="#f4f1c9" />
+              </svg>
+            </span>
+          </span>
+        </button>
+      </div>
+
+      <div class="setting-placeholder">
+        ช่องว่างสำหรับใส่ตัวเลือกตั้งค่าเพิ่มเติมในภายหลัง
+      </div>
+    </div>
+  </aside>
+
+  <script>
+    const root = document.documentElement;
+    const themeSwitch = document.getElementById("theme-switch");
+    const themeStatus = document.getElementById("theme-status");
+
+    function applyTheme(theme, save = true) {
+      root.setAttribute("data-theme", theme);
+      const isDark = theme === "dark";
+      themeSwitch.setAttribute("aria-checked", String(isDark));
+      themeStatus.textContent = isDark ? "โหมดมืด" : "โหมดสว่าง";
+      if (save) {
+        try { localStorage.setItem("snf-theme", theme); } catch (e) {}
+      }
+    }
+
+    applyTheme(root.getAttribute("data-theme") || "light", false);
+
+    themeSwitch.addEventListener("click", () => {
+      const nextTheme = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      applyTheme(nextTheme, true);
+    });
+
+    if (window.matchMedia) {
+      const media = window.matchMedia("(prefers-color-scheme: dark)");
+      media.addEventListener("change", (e) => {
+        try {
+          if (!localStorage.getItem("snf-theme")) {
+            applyTheme(e.matches ? "dark" : "light", false);
+          }
+        } catch (err) {}
+      });
+    }
+
+    const topbar = document.getElementById("topbar");
+    const heroSentinel = document.getElementById("hero-sentinel");
+
+    const headerObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          const pastHero = !entry.isIntersecting && entry.boundingClientRect.top < 0;
+          topbar.classList.toggle("is-compact", pastHero);
+        });
+      },
+      { threshold: 0, rootMargin: "-58px 0px 0px 0px" }
+    );
+    headerObserver.observe(heroSentinel);
+
+    const openBtn = document.getElementById("open-settings");
+    const closeBtn = document.getElementById("close-settings");
+    const drawer = document.getElementById("settings-drawer");
+    const backdrop = document.getElementById("drawer-backdrop");
+
+    function setDrawerOpen(open) {
+      drawer.classList.toggle("is-open", open);
+      backdrop.classList.toggle("is-open", open);
+      openBtn.setAttribute("aria-expanded", String(open));
+      drawer.inert = !open;
+      document.body.style.overflow = open ? "hidden" : "";
+    }
+
+    // เริ่มต้นให้ drawer ปิดอย่างสะอาด
+    drawer.inert = true;
+
+    openBtn.addEventListener("click", () => setDrawerOpen(true));
+    closeBtn.addEventListener("click", () => setDrawerOpen(false));
+    backdrop.addEventListener("click", () => setDrawerOpen(false));
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && drawer.classList.contains("is-open")) {
+        setDrawerOpen(false);
+      }
+    });
+  </script>
+</body>
+</html>
