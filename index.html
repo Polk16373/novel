@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Bound for the Realms — Spicy Noodle Factory</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f7f7f9;
+      --ink: #141418;
+      --muted: #666873;
+      --border: #e5e5ea;
+      --accent: #d93829;
+      --backdrop: rgba(15, 17, 21, 0.42);
+      --header-h: 58px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Sarabun", system-ui, -apple-system, "Segoe UI", sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* แถบด้านบนคงที่: เก็บปุ่มฟันเฟืองมุมขวาบน + ชื่อ/โลโก้ย่อตอนเลื่อน */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      height: var(--header-h);
+      padding: 0 14px;
+      padding-top: env(safe-area-inset-top);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .topbar.is-compact {
+      border-bottom-color: var(--border);
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+    }
+
+    /* กลุ่มชื่อ+โลโก้เวอร์ชันย่อ (โชว์เมื่อเลื่อนพ้นส่วนหัวใหญ่) */
+    .compact-brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+      opacity: 0;
+      transform: translateY(-6px);
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+
+    .topbar.is-compact .compact-brand {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .compact-brand .mini-logo {
+      width: 28px;
+      height: 28px;
+      flex-shrink: 0;
+    }
+
+    .compact-brand .compact-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+      min-width: 0;
+    }
+
+    .compact-brand .sub {
+      font-size: 9px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .compact-brand .main {
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* ปุ่มฟันเฟืองมุมขวาบน */
+    .gear-btn {
+      margin-left: auto;
+      width: 42px;
+      height: 42px;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      background: var(--bg);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+
+    .gear-btn:active { transform: scale(0.95); }
+    .gear-btn:hover { background: var(--surface); }
+
+    /* ส่วนที่ 1: ชื่อเรื่องหลักด้านบนสุด */
+    .hero-title {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 12px 18px 22px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .studio-kicker {
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin: 0 0 6px;
+    }
+
+    .series-title {
+      margin: 0 0 14px;
+      text-align: center;
+      font-size: clamp(24px, 6.2vw, 40px);
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+    }
+
+    .logo-row {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 10px;
+    }
+
+    .brand-logo {
+      width: 38px;
+      height: 38px;
+      display: block;
+    }
+
+    .logo-caption {
+      font-size: 11px;
+      color: var(--muted);
+      border-left: 2px solid var(--accent);
+      padding-left: 8px;
+    }
+
+    /* พื้นที่รอส่วนที่ 3 และ 4 */
+    .menu-body {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 24px 18px 120px;
+    }
+
+    .placeholder-slot {
+      border: 1px dashed var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      color: var(--muted);
+      font-size: 14px;
+      background: var(--surface);
+    }
+
+    /* ส่วนที่ 2: หน้าต่างตั้งค่าสไลด์จากด้านขวา */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: var(--backdrop);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+    }
+
+    .drawer-backdrop.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .settings-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 70;
+      width: min(88vw, 370px);
+      background: var(--bg);
+      border-left: 1px solid var(--border);
+      box-shadow: -12px 0 36px rgba(0, 0, 0, 0.14);
+      transform: translateX(100%);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      flex-direction: column;
+      padding-top: env(safe-area-inset-top);
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+
+    .settings-drawer.is-open {
+      transform: translateX(0);
+    }
+
+    .drawer-header {
+      height: var(--header-h);
+      padding: 0 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .drawer-header h2 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .close-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 18px;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .drawer-content {
+      padding: 18px 16px;
+      overflow-y: auto;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .setting-placeholder {
+      padding: 14px;
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    @media (min-width: 900px) {
+      .topbar { padding: 0 28px; }
+      .hero-title { padding: 18px 28px 26px; }
+      .menu-body { padding: 28px 28px 140px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- แถบบนคงที่: ปุ่มฟันเฟืองมุมขวาบน + ชื่อย่อเมื่อเลื่อนลง -->
+  <header id="topbar" class="topbar">
+    <div class="compact-brand" aria-hidden="true">
+      <svg class="mini-logo" viewBox="0 0 48 48" fill="none">
+        <circle cx="24" cy="24" r="21" stroke="#141418" stroke-width="2.5" />
+        <path d="M12 25c0 7 5.4 11 12 11s12-4 12-11H12Z" fill="#d93829" />
+        <path d="M17 18c0-3 3-3 3-6M24 19c0-3 3-3 3-6M31 18c0-3 3-3 3-6" stroke="#141418" stroke-width="2.2" stroke-linecap="round" />
+      </svg>
+      <div class="compact-text">
+        <span class="sub">Spicy Noodle Factory</span>
+        <span class="main">Bound for the Realms</span>
+      </div>
+    </div>
+
+    <button id="open-settings" class="gear-btn" type="button" aria-label="เปิดการตั้งค่า" aria-expanded="false" aria-controls="settings-drawer">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="3" />
+        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+      </svg>
+    </button>
+  </header>
+
+  <!-- ส่วนที่ 1: หัวชื่อเรื่องหลัก -->
+  <section id="hero-sentinel" class="hero-title">
+    <p class="studio-kicker">Spicy Noodle Factory</p>
+    <h1 class="series-title">Bound for the Realms</h1>
+    <div class="logo-row">
+      <svg class="brand-logo" viewBox="0 0 48 48" fill="none" aria-label="โลโก้ Spicy Noodle Factory">
+        <circle cx="24" cy="24" r="21.5" fill="#ffffff" stroke="#141418" stroke-width="2.4" />
+        <path d="M11.5 25.5c0 7.4 5.6 11.5 12.5 11.5s12.5-4.1 12.5-11.5h-25Z" fill="#d93829" />
+        <path d="M16.5 18.5c0-3 3.2-3.2 3.2-6.2M24 19.5c0-3.2 3.2-3.4 3.2-6.6M31.5 18.5c0-3 3.2-3.2 3.2-6.2" stroke="#141418" stroke-width="2.2" stroke-linecap="round" />
+      </svg>
+      <span class="logo-caption">SNF Emblem</span>
+    </div>
+  </section>
+
+  <!-- พื้นที่รอส่วนที่ 3 และ 4 -->
+  <main class="menu-body">
+    <div class="placeholder-slot">
+      พื้นที่รอส่วนที่ 3 และส่วนที่ 4 (เดี๋ยวค่อยเติมต่อ)
+    </div>
+  </main>
+
+  <!-- ส่วนที่ 2: หน้าต่างตั้งค่าสไลด์จากด้านขวา -->
+  <div id="drawer-backdrop" class="drawer-backdrop" aria-hidden="true"></div>
+  <aside id="settings-drawer" class="settings-drawer" aria-label="ตั้งค่า" aria-hidden="true">
+    <div class="drawer-header">
+      <h2>ตั้งค่า</h2>
+      <button id="close-settings" class="close-btn" type="button" aria-label="ปิดการตั้งค่า">&times;</button>
+    </div>
+    <div id="settings-slots" class="drawer-content">
+      <div class="setting-placeholder">
+        ช่องว่างสำหรับใส่ตัวเลือกตั้งค่าในภายหลัง (เช่น ขนาดตัวอักษร เสียงประกอบ ธีม)
+      </div>
+    </div>
+  </aside>
+
+  <script>
+    const topbar = document.getElementById("topbar");
+    const heroSentinel = document.getElementById("hero-sentinel");
+
+    // ย่อโลโก้+ชื่อเรื่องไปมุมบนซ้ายเมื่อเลื่อนพ้นส่วนหัว
+    const headerObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          const pastHero = !entry.isIntersecting && entry.boundingClientRect.top < 0;
+          topbar.classList.toggle("is-compact", pastHero);
+        });
+      },
+      { threshold: 0, rootMargin: "-58px 0px 0px 0px" }
+    );
+    headerObserver.observe(heroSentinel);
+
+    // เปิด-ปิด Drawer ตั้งค่า
+    const openBtn = document.getElementById("open-settings");
+    const closeBtn = document.getElementById("close-settings");
+    const drawer = document.getElementById("settings-drawer");
+    const backdrop = document.getElementById("drawer-backdrop");
+
+    function setDrawerOpen(open) {
+      drawer.classList.toggle("is-open", open);
+      backdrop.classList.toggle("is-open", open);
+      openBtn.setAttribute("aria-expanded", String(open));
+      drawer.setAttribute("aria-hidden", String(!open));
+      document.body.style.overflow = open ? "hidden" : "";
+    }
+
+    openBtn.addEventListener("click", () => setDrawerOpen(true));
+    closeBtn.addEventListener("click", () => setDrawerOpen(false));
+    backdrop.addEventListener("click", () => setDrawerOpen(false));
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && drawer.classList.contains("is-open")) {
+        setDrawerOpen(false);
+      }
+    });
+  </script>
+</body>
+</html>
