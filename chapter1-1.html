@@ -93,10 +93,26 @@
       transition: opacity 0.8s ease;
     }
 
+    #crimson-background {
+      position: absolute;
+      inset: 0;
+      background-image: url("images/crimsonmoonviwew.jpg");
+      background-position: center center;
+      background-size: cover;
+      background-repeat: no-repeat;
+      opacity: 0;
+      transition: opacity 0.8s ease;
+    }
+
     body.has-plaza-background #plaza-background { opacity: 0.15; }
     body.is-library-page #plaza-background::after { opacity: 1; }
     body.is-room-page #plaza-background::before { opacity: 1; }
+    body.is-crimson-page #crimson-background { opacity: 1; }
     body > section, body > main { position: relative; z-index: 1; }
+
+    @media (max-width: 768px) {
+      #crimson-background { background-image: url("images/crimsonmoonviewmobile.jpg"); }
+    }
 
     .topbar {
       position: sticky;
@@ -309,12 +325,12 @@
     <button id="open-settings" class="gear-btn" type="button" aria-label="เปิดการตั้งค่า" aria-expanded="false" aria-controls="settings-drawer">
       <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
         <circle cx="12" cy="12" r="3" />
-        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l-.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l.06.06a1.65 1.65 0 0 0-.33.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l-.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 1 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l.06.06a1.65 1.65 0 0 0-.33.82V9a1.65 1.65 0 0 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
       </svg>
     </button>
   </header>
 
-  <div id="plaza-background" aria-hidden="true"></div>
+  <div id="plaza-background" aria-hidden="true"><div id="crimson-background"></div></div>
   <section class="hero-title">
     <p class="studio-kicker">ตอนที่ 1</p>
     <div class="title-stack">
@@ -363,6 +379,18 @@
       </section>
       <section id="page-three" class="novel-page" hidden>
         <p class="page-message">หน้าที่ 3 กำลังทำอยู่</p>
+      </section>
+      <section id="page-four" class="novel-page" hidden>
+        <p class="page-message">หน้าที่ 4 กำลังทำอยู่</p>
+      </section>
+      <section id="page-five" class="novel-page" hidden>
+        <p class="page-message">หน้าที่ 5 กำลังทำอยู่</p>
+      </section>
+      <section id="page-six" class="novel-page" hidden>
+        <p class="page-message">หน้าที่ 6 กำลังทำอยู่</p>
+      </section>
+      <section id="page-seven" class="novel-page" hidden>
+        <p class="page-message">หน้าที่ 7 กำลังทำอยู่</p>
       </section>
     </div>
     <nav class="chapter-nav">
@@ -474,7 +502,11 @@
     const pages = [
       document.getElementById("page-one"),
       document.getElementById("page-two"),
-      document.getElementById("page-three")
+      document.getElementById("page-three"),
+      document.getElementById("page-four"),
+      document.getElementById("page-five"),
+      document.getElementById("page-six"),
+      document.getElementById("page-seven")
     ];
     const previousPageButton = document.getElementById("previous-page");
     const nextPageButton = document.getElementById("next-page");
@@ -495,6 +527,8 @@
 
       document.body.classList.toggle("is-library-page", nextPage === 2);
       document.body.classList.toggle("is-room-page", nextPage === 3);
+      document.body.classList.toggle("is-crimson-page", nextPage >= 4);
+      nextPageButton.textContent = nextPage === pages.length ? "ตอนถัดไป →" : "หน้าถัดไป →";
 
       incomingPage.addEventListener("animationend", () => {
         outgoingPage.hidden = true;
@@ -502,13 +536,19 @@
         incomingPage.classList.remove("is-entering-from-right", "is-entering-from-left");
         currentPage = nextPage;
         previousPageButton.disabled = currentPage === 1;
-        nextPageButton.disabled = currentPage === pages.length;
+        nextPageButton.disabled = false;
         pageTransitioning = false;
       }, { once: true });
     }
 
     previousPageButton.addEventListener("click", () => showPage(currentPage - 1));
-    nextPageButton.addEventListener("click", () => showPage(currentPage + 1));
+    nextPageButton.addEventListener("click", () => {
+      if (currentPage === pages.length) {
+        window.location.href = "chapter1-2.html";
+        return;
+      }
+      showPage(currentPage + 1);
+    });
     const fontSizeKey = "snf-font-size", minFontSize = 50, maxFontSize = 200;
 
     function applyFontSize(value, save = true) {
