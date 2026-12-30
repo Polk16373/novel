@@ -38,7 +38,7 @@
       --backdrop: rgba(0, 0, 0, 0.62);
     }
 
-- { box-sizing: border-box; }
+    * { box-sizing: border-box; }
 
     html, body {
       margin: 0;
@@ -524,6 +524,17 @@
       transition: color var(--theme-speed) ease;
     }
 
+    .font-size-input {
+      width: 82px;
+      padding: 8px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--bg);
+      color: var(--ink);
+      font: inherit;
+      text-align: center;
+    }
+
     .sky-switch {
       position: relative;
       width: 78px;
@@ -670,7 +681,7 @@
     <button id="open-settings" class="gear-btn" type="button" aria-label="เปิดการตั้งค่า" aria-expanded="false" aria-controls="settings-drawer">
       <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
         <circle cx="12" cy="12" r="3" />
-        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l-.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 0 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
       </svg>
     </button>
   </header>
@@ -744,7 +755,7 @@
             <span class="celestial sun-orb">
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
                 <circle cx="12" cy="12" r="5.5" fill="#ffd93b" />
-                <path d="M12 2.5v2.3M12 19.2v2.3M2.5 12h2.3M19.2 12h2.3M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6" stroke="#ffd93b" stroke-width="2" stroke-linecap="round" />
+                <path d="M12 2.5v2.3M12 19.2v2.3M2.5 12h2.3M19.2 12h2.3M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l1.6 1.6" stroke="#ffd93b" stroke-width="2" stroke-linecap="round" />
               </svg>
             </span>
             <span class="celestial moon-orb">
@@ -756,8 +767,12 @@
         </button>
       </div>
 
-      <div class="setting-placeholder">
-        ยังมีตั้งค่าให้เพิ่มเติมในอนาคต
+      <div class="setting-card">
+        <div class="setting-label">
+          <label class="title" for="font-size-input">ขนาดฟอนต์</label>
+          <span class="desc">ปรับได้ตั้งแต่ 50% ถึง 200%</span>
+        </div>
+        <input id="font-size-input" class="font-size-input" type="number" min="50" max="200" step="1" value="100" aria-label="ขนาดฟอนต์เป็นเปอร์เซ็นต์" />
       </div>
     </div>
   </aside>
@@ -782,6 +797,39 @@
     themeSwitch.addEventListener("click", () => {
       const nextTheme = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
       applyTheme(nextTheme, true);
+    });
+
+    const fontSizeInput = document.getElementById("font-size-input");
+    const fontSizeKey = "snf-font-size";
+    const minFontSize = 50;
+    const maxFontSize = 200;
+
+    function applyFontSize(value, save = true) {
+      const fontSize = Math.min(maxFontSize, Math.max(minFontSize, Math.round(Number(value) || 100)));
+      fontSizeInput.value = String(fontSize);
+      if (save) {
+        try { localStorage.setItem(fontSizeKey, String(fontSize)); } catch (e) {}
+      }
+    }
+
+    let savedFontSize = 100;
+    try {
+      const storedFontSize = localStorage.getItem(fontSizeKey);
+      if (storedFontSize !== null && /^\d+$/.test(storedFontSize)) {
+        savedFontSize = Number(storedFontSize);
+      }
+    } catch (e) {}
+    applyFontSize(savedFontSize, false);
+
+    fontSizeInput.addEventListener("input", () => {
+      const value = Number(fontSizeInput.value);
+      if (fontSizeInput.value !== "" && Number.isInteger(value) && value >= minFontSize && value <= maxFontSize) {
+        applyFontSize(value);
+      }
+    });
+
+    fontSizeInput.addEventListener("change", () => {
+      applyFontSize(fontSizeInput.value || 100);
     });
 
     if (window.matchMedia) {
