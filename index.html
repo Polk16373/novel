@@ -505,6 +505,59 @@
         border-color var(--theme-speed) ease;
     }
 
+    .background-setting-card {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+    }
+
+    .background-setting-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background:
+        radial-gradient(circle at 82% 100%, #f6e8aa 0 78px, transparent 79px),
+        linear-gradient(135deg, #121a35, #34446b);
+      opacity: 0;
+      transition: opacity 0.65s ease;
+    }
+
+    .background-setting-card.is-enabled::before { opacity: 1; }
+    .background-setting-card.is-enabled .setting-label .title { color: #fff; }
+    .background-setting-card.is-enabled .setting-label .desc { color: #d8deef; }
+
+    .background-mode-switch {
+      position: relative;
+      width: 52px;
+      height: 30px;
+      flex-shrink: 0;
+      padding: 0;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: transparent;
+      cursor: pointer;
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+      z-index: 1;
+    }
+
+    .background-mode-switch .switch-thumb {
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--muted);
+      transition: transform 0.25s ease, background-color 0.25s ease;
+    }
+
+    .background-mode-switch[aria-checked="true"] { background: #181b22; border-color: #4b5364; }
+    .background-mode-switch[aria-checked="true"] .switch-thumb {
+      transform: translateX(22px);
+      background: #f4f1c9;
+    }
+
     .setting-label {
       display: flex;
       flex-direction: column;
@@ -681,7 +734,7 @@
     <button id="open-settings" class="gear-btn" type="button" aria-label="เปิดการตั้งค่า" aria-expanded="false" aria-controls="settings-drawer">
       <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
         <circle cx="12" cy="12" r="3" />
-        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l-.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 0 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l-.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 1 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 0 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
       </svg>
     </button>
   </header>
@@ -755,7 +808,7 @@
             <span class="celestial sun-orb">
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
                 <circle cx="12" cy="12" r="5.5" fill="#ffd93b" />
-                <path d="M12 2.5v2.3M12 19.2v2.3M2.5 12h2.3M19.2 12h2.3M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l1.6 1.6" stroke="#ffd93b" stroke-width="2" stroke-linecap="round" />
+                <path d="M12 2.5v2.3M12 19.2v2.3M2.5 12h2.3M19.2 12h2.3M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6" stroke="#ffd93b" stroke-width="2" stroke-linecap="round" />
               </svg>
             </span>
             <span class="celestial moon-orb">
@@ -774,6 +827,16 @@
         </div>
         <input id="font-size-input" class="font-size-input" type="number" min="50" max="200" step="1" value="100" aria-label="ขนาดฟอนต์เป็นเปอร์เซ็นต์" />
       </div>
+
+      <div id="background-setting-card" class="setting-card background-setting-card">
+        <div class="setting-label">
+          <span class="title">การปรับพื้นหลัง</span>
+          <span id="background-status" class="desc">ปิด</span>
+        </div>
+        <button id="background-switch" class="background-mode-switch" type="button" role="switch" aria-checked="false" aria-label="เปิดหรือปิดพื้นหลังภาพพลาซ่า">
+          <span class="switch-thumb" aria-hidden="true"></span>
+        </button>
+      </div>
     </div>
   </aside>
 
@@ -781,6 +844,11 @@
     const root = document.documentElement;
     const themeSwitch = document.getElementById("theme-switch");
     const themeStatus = document.getElementById("theme-status");
+    const backgroundSwitch = document.getElementById("background-switch");
+    const backgroundCard = document.getElementById("background-setting-card");
+    const backgroundStatus = document.getElementById("background-status");
+    const backgroundKey = "snf-background";
+    let backgroundEnabled = false;
 
     function applyTheme(theme, save = true) {
       root.setAttribute("data-theme", theme);
@@ -794,10 +862,25 @@
 
     applyTheme(root.getAttribute("data-theme") || "light", false);
 
+    function setBackgroundEnabled(enabled, save = true) {
+      backgroundEnabled = enabled;
+      backgroundCard.classList.toggle("is-enabled", enabled);
+      backgroundSwitch.setAttribute("aria-checked", String(enabled));
+      backgroundStatus.textContent = enabled ? "เปิด" : "ปิด";
+      if (save) {
+        try { localStorage.setItem(backgroundKey, String(enabled)); } catch (e) {}
+      }
+    }
+
+    let savedBackground = false;
+    try { savedBackground = localStorage.getItem(backgroundKey) === "true"; } catch (e) {}
+    setBackgroundEnabled(savedBackground, false);
+
     themeSwitch.addEventListener("click", () => {
       const nextTheme = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
       applyTheme(nextTheme, true);
     });
+    backgroundSwitch.addEventListener("click", () => setBackgroundEnabled(!backgroundEnabled));
 
     const fontSizeInput = document.getElementById("font-size-input");
     const fontSizeKey = "snf-font-size";
