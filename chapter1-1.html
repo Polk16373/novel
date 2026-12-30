@@ -1,3 +1,6 @@
+เข้าใจแล้วครับ ผมจะแก้ต่อจากไฟล์เดิมเรื่อย ๆ และส่งโค้ดเต็มให้ทุกครั้ง ด้านล่างคือไฟล์เดิมที่แก้แล้ว: การ์ดคงขนาดเดิม ดวงจันทร์ใหญ่แต่ถูกตัดให้อยู่ในการ์ด และวางเยื้องไปทางซ้ายเพื่อไม่ทับสวิตช์
+
+```html
 <html lang="th">
 <head>
   <meta charset="UTF-8" />
@@ -166,12 +169,11 @@
       inset: 0;
       z-index: -1;
       background:
-        radial-gradient(circle at 82% 100%, #f6e8aa 0 78px, transparent 79px),
+        radial-gradient(circle at 42% 100%, #f6e8aa 0 78px, transparent 79px),
         linear-gradient(135deg, #121a35, #34446b);
       opacity: 0;
       transition: opacity 0.65s ease;
     }
-    .background-setting-card.is-enabled { min-height: 132px; align-items: flex-start; }
     .background-setting-card.is-enabled::before { opacity: 1; }
     .background-setting-card.is-enabled .setting-label .title { color: #fff; }
     .background-setting-card.is-enabled .setting-label .desc { color: #d8deef; }
@@ -426,3 +428,4 @@
   </script>
 </body>
 </html>
+```
