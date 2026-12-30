@@ -69,10 +69,20 @@
       backface-visibility: hidden;
     }
 
-    body.has-plaza-background #plaza-background { opacity: 0.15; }
-    body.is-library-page #plaza-background {
+    #plaza-background::after {
+      content: "";
+      position: absolute;
+      inset: 0;
       background-image: url("images/blacksunlibrary.jpg");
+      background-position: center center;
+      background-size: cover;
+      background-repeat: no-repeat;
+      opacity: 0;
+      transition: opacity 0.8s ease;
     }
+
+    body.has-plaza-background #plaza-background { opacity: 0.15; }
+    body.is-library-page #plaza-background::after { opacity: 1; }
     body > section, body > main { position: relative; z-index: 1; }
 
     .topbar {
@@ -276,7 +286,7 @@
     <button id="open-settings" class="gear-btn" type="button" aria-label="เปิดการตั้งค่า" aria-expanded="false" aria-controls="settings-drawer">
       <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
         <circle cx="12" cy="12" r="3" />
-        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l-.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 1 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l-.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l.06.06a1.65 1.65 0 0 0-.33.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
       </svg>
     </button>
   </header>
@@ -294,7 +304,7 @@
       <svg class="brand-logo" viewBox="0 0 48 48" fill="none" aria-label="โลโก้ Spicy Noodle Factory">
         <circle class="logo-fill-bg logo-stroke" cx="24" cy="24" r="21.5" stroke-width="2.4" />
         <path d="M11.5 25.5c0 7.4 5.6 11.5 12.5 11.5s12.5-4.1 12.5-11.5h-25Z" fill="#d93829" />
-        <path class="logo-stroke" d="M16.5 18.5c0-3 3.2-3.2 3.2-6.2M24 19.5c0-3 3.2-3.4 3.2-6.6M31.5 18.5c0-3 3.2-3.2 3.2-6.2" stroke-width="2.2" stroke-linecap="round" />
+        <path class="logo-stroke" d="M16.5 18.5c0-3 3.2-3.2 3.2-6.2M24 19.5c0-3.2 3.2-3.4 3.2-6.6M31.5 18.5c0-3 3.2-3.2 3.2-6.2" stroke-width="2.2" stroke-linecap="round" />
       </svg>
       <span class="logo-caption">SNF Emblem</span>
     </div>
@@ -353,7 +363,7 @@
             <span class="celestial sun-orb">
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
                 <circle cx="12" cy="12" r="5.5" fill="#ffd93b" />
-                <path d="M12 2.5v2.3M12 19.2v2.3M2.5 12h2.3M19.2 12h2.3M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6" stroke="#ffd93b" stroke-width="2" stroke-linecap="round" />
+                <path d="M12 2.5v2.3M12 19.2v2.3M2.5 12h2.3M19.2 12h2.3M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6-1.6" stroke="#ffd93b" stroke-width="2" stroke-linecap="round" />
               </svg>
             </span>
             <span class="celestial moon-orb">
@@ -442,6 +452,7 @@
       const outgoingPage = currentPage === 1 ? pageOne : pageTwo;
       const incomingPage = nextPage === 1 ? pageOne : pageTwo;
 
+      window.scrollTo({ top: 0, behavior: "smooth" });
       incomingPage.hidden = false;
       outgoingPage.classList.add(goingForward ? "is-leaving-to-left" : "is-leaving-to-right");
       incomingPage.classList.add(goingForward ? "is-entering-from-right" : "is-entering-from-left");
@@ -455,7 +466,6 @@
         incomingPage.classList.remove("is-entering-from-right", "is-entering-from-left");
         currentPage = nextPage;
         pageTransitioning = false;
-        window.scrollTo({ top: 0, behavior: "smooth" });
       }, { once: true });
     }
 
