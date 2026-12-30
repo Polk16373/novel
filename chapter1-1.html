@@ -51,6 +51,20 @@
       transition: background-color var(--theme-speed) ease, color var(--theme-speed) ease;
     }
 
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      background: url("images/blacksunplaza.jpg") center center / cover no-repeat;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.8s ease;
+    }
+
+    body.has-plaza-background::before { opacity: 0.15; }
+    body > section, body > main { position: relative; z-index: 1; }
+
     .topbar {
       position: sticky;
       top: 0;
@@ -133,6 +147,22 @@
       display: flex; align-items: center; justify-content: space-between; gap: 12px;
       transition: background-color var(--theme-speed) ease, border-color var(--theme-speed) ease;
     }
+    .background-setting-card { position: relative; isolation: isolate; overflow: hidden; }
+    .background-setting-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background:
+        radial-gradient(circle at 80% 36%, #f6e8aa 0 15px, transparent 16px),
+        linear-gradient(135deg, #121a35, #34446b);
+      opacity: 0;
+      transform: scale(1.05);
+      transition: opacity 0.65s ease, transform 0.85s ease;
+    }
+    .background-setting-card.is-enabled::before { opacity: 1; transform: scale(1); }
+    .background-setting-card.is-enabled .setting-label .title { color: #fff; }
+    .background-setting-card.is-enabled .setting-label .desc { color: #d8deef; }
     .setting-label { display: flex; flex-direction: column; gap: 2px; }
     .setting-label .title { font-size: 15px; font-weight: 700; color: var(--ink); }
     .setting-label .desc { font-size: 12px; color: var(--muted); }
@@ -194,11 +224,12 @@
     <button id="open-settings" class="gear-btn" type="button" aria-label="เปิดการตั้งค่า" aria-expanded="false" aria-controls="settings-drawer">
       <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
         <circle cx="12" cy="12" r="3" />
-        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
       </svg>
     </button>
   </header>
 
+  <div id="plaza-background" aria-hidden="true"></div>
   <section class="hero-title">
     <p class="studio-kicker">ตอนที่ 1</p>
     <div class="title-stack">
@@ -265,7 +296,7 @@
             <span class="celestial sun-orb">
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
                 <circle cx="12" cy="12" r="5.5" fill="#ffd93b" />
-                <path d="M12 2.5v2.3M12 19.2v2.3M2.5 12h2.3M19.2 12h2.3M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l1.6 1.6" stroke="#ffd93b" stroke-width="2" stroke-linecap="round" />
+                <path d="M12 2.5v2.3M12 19.2v2.3M2.5 12h2.3M19.2 12h2.3M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6" stroke="#ffd93b" stroke-width="2" stroke-linecap="round" />
               </svg>
             </span>
             <span class="celestial moon-orb">
@@ -283,11 +314,36 @@
         </div>
         <input id="font-size-input" class="font-size-input" type="number" min="50" max="200" step="1" value="100" aria-label="ขนาดฟอนต์เป็นเปอร์เซ็นต์" />
       </div>
+      <div id="background-setting-card" class="setting-card background-setting-card">
+        <div class="setting-label">
+          <span class="title">การปรับพื้นหลัง</span>
+          <span id="background-status" class="desc">ปิด</span>
+        </div>
+        <button id="background-switch" class="sky-switch" type="button" role="switch" aria-checked="false" aria-label="เปิดหรือปิดพื้นหลังภาพพลาซ่า">
+          <span class="sky-stars" aria-hidden="true"><span></span><span></span><span></span></span>
+          <span class="sky-clouds" aria-hidden="true"></span>
+          <span class="sky-thumb" aria-hidden="true">
+            <span class="celestial sun-orb">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <circle cx="12" cy="12" r="5.5" fill="#ffd93b" />
+                <path d="M12 2.5v2.3M12 19.2v2.3M2.5 12h2.3M19.2 12h2.3M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6" stroke="#ffd93b" stroke-width="2" stroke-linecap="round" />
+              </svg>
+            </span>
+            <span class="celestial moon-orb">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                <path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z" fill="#f4f1c9" />
+              </svg>
+            </span>
+          </span>
+        </button>
+      </div>
     </div>
   </aside>
 
   <script>
     const root = document.documentElement, themeSwitch = document.getElementById("theme-switch"), themeStatus = document.getElementById("theme-status");
+    const backgroundSwitch = document.getElementById("background-switch"), backgroundCard = document.getElementById("background-setting-card"), backgroundStatus = document.getElementById("background-status");
+    let backgroundEnabled = false;
     function applyTheme(theme, save = true) {
       root.setAttribute("data-theme", theme);
       const isDark = theme === "dark";
@@ -295,8 +351,24 @@
       themeStatus.textContent = isDark ? "โหมดมืด" : "โหมดสว่าง";
       if (save) try { localStorage.setItem("snf-theme", theme); } catch (e) {}
     }
+    function setBackgroundEnabled(enabled) {
+      backgroundEnabled = enabled;
+      document.body.classList.toggle("has-plaza-background", enabled);
+      backgroundCard.classList.toggle("is-enabled", enabled);
+      backgroundSwitch.setAttribute("aria-checked", String(enabled));
+      backgroundStatus.textContent = enabled ? "เปิด" : "ปิด";
+      applyTheme(enabled ? "dark" : "light", true);
+    }
     applyTheme(root.getAttribute("data-theme") || "light", false);
-    themeSwitch.addEventListener("click", () => applyTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark", true));
+    themeSwitch.addEventListener("click", () => {
+      if (backgroundEnabled) {
+        const confirmed = window.confirm("การเปิดโหมดพื้นหลังไว้จะไม่สามารถใช้งานการแสดงผลแบบสว่างได้ กดอีกครั้งเพื่อยืนยัน");
+        if (confirmed) setBackgroundEnabled(false);
+        return;
+      }
+      applyTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark", true);
+    });
+    backgroundSwitch.addEventListener("click", () => setBackgroundEnabled(!backgroundEnabled));
     const novelText = document.getElementById("novel-text"), fontSizeInput = document.getElementById("font-size-input");
     const fontSizeKey = "snf-font-size", minFontSize = 50, maxFontSize = 200;
     function applyFontSize(value, save = true) {
