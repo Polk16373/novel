@@ -81,8 +81,21 @@
       transition: opacity 0.8s ease;
     }
 
+    #plaza-background::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: url("images/blacksunroom.jpg");
+      background-position: center center;
+      background-size: cover;
+      background-repeat: no-repeat;
+      opacity: 0;
+      transition: opacity 0.8s ease;
+    }
+
     body.has-plaza-background #plaza-background { opacity: 0.15; }
     body.is-library-page #plaza-background::after { opacity: 1; }
+    body.is-room-page #plaza-background::before { opacity: 1; }
     body > section, body > main { position: relative; z-index: 1; }
 
     .topbar {
@@ -158,13 +171,16 @@
     }
     .page-message { margin: 0; text-align: center; text-indent: 0; }
     .novel-body p { margin: 0 0 1.4em; text-indent: 1.8em; }
-    .chapter-nav { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--border); display: flex; gap: 12px; transition: border-color var(--theme-speed) ease; }
+    .chapter-nav { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; gap: 12px; transition: border-color var(--theme-speed) ease; }
     .nav-btn { flex: 1; text-align: center; padding: 13px 16px; border-radius: 12px; text-decoration: none; font-size: 15px; font-weight: 600; transition: background-color var(--theme-speed) ease, color var(--theme-speed) ease, border-color 0.2s ease, transform 0.15s ease; cursor: pointer; font-family: inherit; }
     .nav-btn:active { transform: scale(0.98); }
+    .nav-btn:disabled { opacity: 0.45; cursor: not-allowed; }
     .btn-home { background: var(--surface); color: var(--ink); border: 1px solid var(--border); }
     .btn-home:hover { border-color: var(--accent); }
     .btn-next { background: var(--ink); color: var(--bg); }
     .btn-next:hover { opacity: 0.88; }
+    .btn-home-row { flex-basis: 100%; }
+    .btn-home-row .nav-btn { display: block; width: 100%; }
     .drawer-backdrop {
       position: fixed; inset: 0; z-index: 90; background: var(--backdrop);
       opacity: 0; visibility: hidden; pointer-events: none;
@@ -286,7 +302,7 @@
     <button id="open-settings" class="gear-btn" type="button" aria-label="เปิดการตั้งค่า" aria-expanded="false" aria-controls="settings-drawer">
       <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
         <circle cx="12" cy="12" r="3" />
-        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l-.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l.06.06a1.65 1.65 0 0 0-.33.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l.06.06a1.65 1.65 0 0 0-.33.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
       </svg>
     </button>
   </header>
@@ -304,7 +320,7 @@
       <svg class="brand-logo" viewBox="0 0 48 48" fill="none" aria-label="โลโก้ Spicy Noodle Factory">
         <circle class="logo-fill-bg logo-stroke" cx="24" cy="24" r="21.5" stroke-width="2.4" />
         <path d="M11.5 25.5c0 7.4 5.6 11.5 12.5 11.5s12.5-4.1 12.5-11.5h-25Z" fill="#d93829" />
-        <path class="logo-stroke" d="M16.5 18.5c0-3 3.2-3.2 3.2-6.2M24 19.5c0-3.2 3.2-3.4 3.2-6.6M31.5 18.5c0-3 3.2-3.2 3.2-6.2" stroke-width="2.2" stroke-linecap="round" />
+        <path class="logo-stroke" d="M16.5 18.5c0-3 3.2-3.2 3.2-6.2M24 19.5c0-3.4 3.2-3.4 3.2-6.6M31.5 18.5c0-3 3.2-3.2 3.2-6.2" stroke-width="2.2" stroke-linecap="round" />
       </svg>
       <span class="logo-caption">SNF Emblem</span>
     </div>
@@ -313,34 +329,40 @@
   <main class="novel-body">
     <div id="novel-text" class="page-stage" aria-live="polite">
       <section id="page-one" class="novel-page">
-    <p>ณ เมืองอันรื่นเริง แสนสดใส และบรรยากาศอันเป็นธรรมชาติ ที่นี่คือ สุริยันดำ มีชายสองคนกำลังเดินทางไปยังพลาซ่า</p>
-    <p>"เอาล่ะ ยินดีต้อนรับสู่สุริยันดำ ที่นี่ก็ประมาณนี้เลยล่ะนะ เดี๋ยวผมจะพาไปยืนยันตัวตนให้"</p>
-    <p>เขาคือ คุณไกด์ ผู้ช่วยเดินทางส่วนตัวที่ทางเมืองนี้จัดสรรมาให้</p>
-    <p>"เมืองนี้ก็บรรยากาศดีนะ แต่ก็ดูแอบน่ากลัวไปหน่อยแหะ"</p>
-    <p>เขาคือ พระเอก นักเดินทางจากต่างแดน เดินทางมายังที่นี่เพื่อรับชมคอนเสิร์ตที่กำลังจะมาถึง</p>
-    <p style="text-indent: 0;">พวกเขาเข้าไปในพลาซ่า ในระหว่างการรอคุณไกด์กำลังดำเนินการอยู่หน้าเคาน์เตอร์นั้นเอง พระเอกก็เลยลองสำรวจพลาซ่าแห่งนี้ดู</p>
-    <p>"เมื่อตอนฉันเดินเข้ามาก็จะเจอกับพรมรูปดวงอาทิตย์สีดำ ซึ่งน่าจะสื่อถึงเมืองสุริยันดำสินะ"</p>
-    <p>พระเอกพูดต่อ</p>
-    <p>"ติดกับผนังทางเข้าหลักก็คือเคาน์เตอร์สำหรับทำธุรการสินะ อื้ม"</p>
-    <p style="text-indent: 0;">จากนั้นพระเอกก็ทำท่าเหมือนจะเดินไปรอ แต่ก็พบกับตู้กดน้ำเครื่องหนึ่งตั้งอยู่ พระเอกลังเลอยู่ครู่หนึ่ง พลางคิดว่ายังไม่มีสกุลเงินของเมืองนี้ ทว่าก็มีปุ่มกดที่ไม่มีที่หยอดเหรียญ พระเอกจึงลองกดดู ก็พบว่ามีน้ำออกมาทั้งที่เขายังไม่จ่ายตังค์</p>
-    <p>"โอ๊ะ!! เดี๋ยวนะ ฉันยังไม่ได้จ่ายตังค์เลย แย่ละ สงสัยต้องเอาไปบอกคุณไกด์ซะแล้วล่ะ"</p>
-    <p style="text-indent: 0;">ในระหว่างที่สงสัยอยู่นั้นเอง ก็เหลือบไปเห็นตู้น้ำเข้า ด้านในมีแอกโซลอเติลน่ารักๆอยู่ พระเอกเดินไป และชมถึงความน่ารักของมัน แต่ก็เดินสำรวจต่อจนไปเจอกับแท่นบูชาอะไรสักอย่าง มันเป็นสีดำที่มีธงสุริยันดำปักอยู่ และมีไฟสีแดงติดอยู่สองข้าง สีหน้าของพระเอกสงสัยขึ้นมาเล็กน้อยก่อนจะเลือกเก็บคำถามนี้ไว้กับตัวก่อน</p>
-    <p style="text-indent: 0;">สักพักหนึ่ง... คุณไกด์ก็เสร็จธุระและพระเอกก็เดินกลับไปหาพอดี</p>
-    <p>"เอาล่ะ เสร็จจากตรงนี้ ฉันก็ต้องขึ้นไปด้านบนต่อ ไปทำรายชื่อแล้วก็จดสมุดไว้น่ะ นายจะไปด้วยก็ได้นะ มันเป็นห้องสมุดน่ะ"</p>
-    <p style="text-indent: 0;">คุณไกด์กล่าวพร้อมเดินนำไป</p>
-    <p style="text-indent: 0;">พระเอกยืนงงอยู่สักพัก มองหาบันไดที่จะไปชั้นสอง จนกระทั่งคุณไกด์พุ่งขึ้นไปด้านบนจนพระเอกตกใจออกมา</p>
-    <p>"ห๊ะ!! คุณไกด์บินได้เหรอ"</p>
-    <p style="text-indent: 0;">เมื่อพระเอกมองดูก็พบว่าตรงกลางเป็นแท่นเหยียบที่จะเป่าลมส่งเราขึ้นไปยังชั้นบน</p>
-    <p>"เดี๋ยวนะ ฉันนึกว่ามันเป็นแค่เสาซะอีก"</p>
-    <p style="text-indent: 0;">พระเอกกล่าว พร้อมกับเดินตามไป</p>
+        <p>ณ เมืองอันรื่นเริง แสนสดใส และบรรยากาศอันเป็นธรรมชาติ ที่นี่คือ สุริยันดำ มีชายสองคนกำลังเดินทางไปยังพลาซ่า</p>
+        <p>"เอาล่ะ ยินดีต้อนรับสู่สุริยันดำ ที่นี่ก็ประมาณนี้เลยล่ะนะ เดี๋ยวผมจะพาไปยืนยันตัวตนให้"</p>
+        <p>เขาคือ คุณไกด์ ผู้ช่วยเดินทางส่วนตัวที่ทางเมืองนี้จัดสรรมาให้</p>
+        <p>"เมืองนี้ก็บรรยากาศดีนะ แต่ก็ดูแอบน่ากลัวไปหน่อยแหะ"</p>
+        <p>เขาคือ พระเอก นักเดินทางจากต่างแดน เดินทางมายังที่นี่เพื่อรับชมคอนเสิร์ตที่กำลังจะมาถึง</p>
+        <p style="text-indent: 0;">พวกเขาเข้าไปในพลาซ่า ในระหว่างการรอคุณไกด์กำลังดำเนินการอยู่หน้าเคาน์เตอร์นั้นเอง พระเอกก็เลยลองสำรวจพลาซ่าแห่งนี้ดู</p>
+        <p>"เมื่อตอนฉันเดินเข้ามาก็จะเจอกับพรมรูปดวงอาทิตย์สีดำ ซึ่งน่าจะสื่อถึงเมืองสุริยันดำสินะ"</p>
+        <p>พระเอกพูดต่อ</p>
+        <p>"ติดกับผนังทางเข้าหลักก็คือเคาน์เตอร์สำหรับทำธุรการสินะ อื้ม"</p>
+        <p style="text-indent: 0;">จากนั้นพระเอกก็ทำท่าเหมือนจะเดินไปรอ แต่ก็พบกับตู้กดน้ำเครื่องหนึ่งตั้งอยู่ พระเอกลังเลอยู่ครู่หนึ่ง พลางคิดว่ายังไม่มีสกุลเงินของเมืองนี้ ทว่าก็มีปุ่มกดที่ไม่มีที่หยอดเหรียญ พระเอกจึงลองกดดู ก็พบว่ามีน้ำออกมาทั้งที่เขายังไม่จ่ายตังค์</p>
+        <p>"โอ๊ะ!! เดี๋ยวนะ ฉันยังไม่ได้จ่ายตังค์เลย แย่ละ สงสัยต้องเอาไปบอกคุณไกด์ซะแล้วล่ะ"</p>
+        <p style="text-indent: 0;">ในระหว่างที่สงสัยอยู่นั้นเอง ก็เหลือบไปเห็นตู้น้ำเข้า ด้านในมีแอกโซลอเติลน่ารักๆอยู่ พระเอกเดินไป และชมถึงความน่ารักของมัน แต่ก็เดินสำรวจต่อจนไปเจอกับแท่นบูชาอะไรสักอย่าง มันเป็นสีดำที่มีธงสุริยันดำปักอยู่ และมีไฟสีแดงติดอยู่สองข้าง สีหน้าของพระเอกสงสัยขึ้นมาเล็กน้อยก่อนจะเลือกเก็บคำถามนี้ไว้กับตัวก่อน</p>
+        <p style="text-indent: 0;">สักพักหนึ่ง... คุณไกด์ก็เสร็จธุระและพระเอกก็เดินกลับไปหาพอดี</p>
+        <p>"เอาล่ะ เสร็จจากตรงนี้ ฉันก็ต้องขึ้นไปด้านบนต่อ ไปทำรายชื่อแล้วก็จดสมุดไว้น่ะ นายจะไปด้วยก็ได้นะ มันเป็นห้องสมุดน่ะ"</p>
+        <p style="text-indent: 0;">คุณไกด์กล่าวพร้อมเดินนำไป</p>
+        <p style="text-indent: 0;">พระเอกยืนงงอยู่สักพัก มองหาบันไดที่จะไปชั้นสอง จนกระทั่งคุณไกด์พุ่งขึ้นไปด้านบนจนพระเอกตกใจออกมา</p>
+        <p>"ห๊ะ!! คุณไกด์บินได้เหรอ"</p>
+        <p style="text-indent: 0;">เมื่อพระเอกมองดูก็พบว่าตรงกลางเป็นแท่นเหยียบที่จะเป่าลมส่งเราขึ้นไปยังชั้นบน</p>
+        <p>"เดี๋ยวนะ ฉันนึกว่ามันเป็นแค่เสาซะอีก"</p>
+        <p style="text-indent: 0;">พระเอกกล่าว พร้อมกับเดินตามไป</p>
       </section>
       <section id="page-two" class="novel-page" hidden>
         <p class="page-message">หน้าที่ 2 กำลังทำอยู่</p>
       </section>
+      <section id="page-three" class="novel-page" hidden>
+        <p class="page-message">หน้าที่ 3 กำลังทำอยู่</p>
+      </section>
     </div>
     <nav class="chapter-nav">
-      <a href="index.html" class="nav-btn btn-home">กลับหน้าหลัก</a>
-      <button id="page-nav" class="nav-btn btn-next" type="button">หน้าถัดไป &rarr;</button>
+      <button id="previous-page" class="nav-btn btn-home" type="button" disabled>หน้าที่แล้ว</button>
+      <button id="next-page" class="nav-btn btn-next" type="button">หน้าถัดไป &rarr;</button>
+      <div class="btn-home-row">
+        <a href="index.html" class="nav-btn btn-home">กลับหน้าหลัก</a>
+      </div>
     </nav>
   </main>
 
@@ -441,16 +463,22 @@
     backgroundSwitch.addEventListener("click", () => setBackgroundEnabled(!backgroundEnabled));
 
     const novelText = document.getElementById("novel-text"), fontSizeInput = document.getElementById("font-size-input");
-    const pageOne = document.getElementById("page-one"), pageTwo = document.getElementById("page-two"), pageNav = document.getElementById("page-nav");
+    const pages = [
+      document.getElementById("page-one"),
+      document.getElementById("page-two"),
+      document.getElementById("page-three")
+    ];
+    const previousPageButton = document.getElementById("previous-page");
+    const nextPageButton = document.getElementById("next-page");
     let currentPage = 1, pageTransitioning = false;
 
     function showPage(nextPage) {
-      if (pageTransitioning || nextPage === currentPage) return;
+      if (pageTransitioning || nextPage < 1 || nextPage > pages.length || nextPage === currentPage) return;
 
       pageTransitioning = true;
       const goingForward = nextPage > currentPage;
-      const outgoingPage = currentPage === 1 ? pageOne : pageTwo;
-      const incomingPage = nextPage === 1 ? pageOne : pageTwo;
+      const outgoingPage = pages[currentPage - 1];
+      const incomingPage = pages[nextPage - 1];
 
       window.scrollTo({ top: 0, behavior: "smooth" });
       incomingPage.hidden = false;
@@ -458,18 +486,22 @@
       incomingPage.classList.add(goingForward ? "is-entering-from-right" : "is-entering-from-left");
 
       document.body.classList.toggle("is-library-page", nextPage === 2);
-      pageNav.innerHTML = nextPage === 1 ? "หน้าถัดไป &rarr;" : "&larr; หน้าก่อนหน้า";
+      document.body.classList.toggle("is-room-page", nextPage === 3);
 
       incomingPage.addEventListener("animationend", () => {
         outgoingPage.hidden = true;
         outgoingPage.classList.remove("is-leaving-to-left", "is-leaving-to-right");
         incomingPage.classList.remove("is-entering-from-right", "is-entering-from-left");
         currentPage = nextPage;
+        previousPageButton.disabled = currentPage === 1;
+        nextPageButton.disabled = currentPage === pages.length;
         pageTransitioning = false;
       }, { once: true });
     }
 
-    pageNav.addEventListener("click", () => showPage(currentPage === 1 ? 2 : 1));
+    previousPageButton.addEventListener("click", () => showPage(currentPage - 1));
+    nextPageButton.addEventListener("click", () => showPage(currentPage + 1));
+
     const fontSizeKey = "snf-font-size", minFontSize = 50, maxFontSize = 200;
 
     function applyFontSize(value, save = true) {
