@@ -70,6 +70,9 @@
     }
 
     body.has-plaza-background #plaza-background { opacity: 0.15; }
+    body.is-library-page #plaza-background {
+      background-image: url("images/blacksunlibrary.jpg");
+    }
     body > section, body > main { position: relative; z-index: 1; }
 
     .topbar {
@@ -120,9 +123,33 @@
     .logo-caption { font-size: 11px; color: var(--muted); border-left: 2px solid var(--accent); padding-left: 8px; transition: color var(--theme-speed) ease; }
 
     .novel-body { max-width: 760px; margin: 0 auto; padding: 28px 20px 80px; font-size: clamp(16px, 4.2vw, 18px); line-height: 1.85; color: var(--body-ink); transition: color var(--theme-speed) ease; }
+    .page-stage { display: grid; overflow: hidden; }
+    .novel-page { grid-area: 1 / 1; min-width: 0; }
+    .novel-page[hidden] { display: none; }
+    .novel-page.is-entering-from-right { animation: page-enter-from-right 0.45s ease both; }
+    .novel-page.is-entering-from-left { animation: page-enter-from-left 0.45s ease both; }
+    .novel-page.is-leaving-to-left { animation: page-leave-to-left 0.45s ease both; }
+    .novel-page.is-leaving-to-right { animation: page-leave-to-right 0.45s ease both; }
+    @keyframes page-enter-from-right {
+      from { transform: translateX(100%); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+    @keyframes page-enter-from-left {
+      from { transform: translateX(-100%); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+    @keyframes page-leave-to-left {
+      from { transform: translateX(0); opacity: 1; }
+      to { transform: translateX(-100%); opacity: 0; }
+    }
+    @keyframes page-leave-to-right {
+      from { transform: translateX(0); opacity: 1; }
+      to { transform: translateX(100%); opacity: 0; }
+    }
+    .page-message { margin: 0; text-align: center; text-indent: 0; }
     .novel-body p { margin: 0 0 1.4em; text-indent: 1.8em; }
     .chapter-nav { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--border); display: flex; gap: 12px; transition: border-color var(--theme-speed) ease; }
-    .nav-btn { flex: 1; text-align: center; padding: 13px 16px; border-radius: 12px; text-decoration: none; font-size: 15px; font-weight: 600; transition: background-color var(--theme-speed) ease, color var(--theme-speed) ease, border-color 0.2s ease, transform 0.15s ease; }
+    .nav-btn { flex: 1; text-align: center; padding: 13px 16px; border-radius: 12px; text-decoration: none; font-size: 15px; font-weight: 600; transition: background-color var(--theme-speed) ease, color var(--theme-speed) ease, border-color 0.2s ease, transform 0.15s ease; cursor: pointer; font-family: inherit; }
     .nav-btn:active { transform: scale(0.98); }
     .btn-home { background: var(--surface); color: var(--ink); border: 1px solid var(--border); }
     .btn-home:hover { border-color: var(--accent); }
@@ -249,7 +276,7 @@
     <button id="open-settings" class="gear-btn" type="button" aria-label="เปิดการตั้งค่า" aria-expanded="false" aria-controls="settings-drawer">
       <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
         <circle cx="12" cy="12" r="3" />
-        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l-.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 1 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
       </svg>
     </button>
   </header>
@@ -274,7 +301,8 @@
   </section>
 
   <main class="novel-body">
-    <div id="novel-text">
+    <div id="novel-text" class="page-stage" aria-live="polite">
+      <section id="page-one" class="novel-page">
     <p>ณ เมืองอันรื่นเริง แสนสดใส และบรรยากาศอันเป็นธรรมชาติ ที่นี่คือ สุริยันดำ มีชายสองคนกำลังเดินทางไปยังพลาซ่า</p>
     <p>"เอาล่ะ ยินดีต้อนรับสู่สุริยันดำ ที่นี่ก็ประมาณนี้เลยล่ะนะ เดี๋ยวผมจะพาไปยืนยันตัวตนให้"</p>
     <p>เขาคือ คุณไกด์ ผู้ช่วยเดินทางส่วนตัวที่ทางเมืองนี้จัดสรรมาให้</p>
@@ -295,10 +323,14 @@
     <p style="text-indent: 0;">เมื่อพระเอกมองดูก็พบว่าตรงกลางเป็นแท่นเหยียบที่จะเป่าลมส่งเราขึ้นไปยังชั้นบน</p>
     <p>"เดี๋ยวนะ ฉันนึกว่ามันเป็นแค่เสาซะอีก"</p>
     <p style="text-indent: 0;">พระเอกกล่าว พร้อมกับเดินตามไป</p>
+      </section>
+      <section id="page-two" class="novel-page" hidden>
+        <p class="page-message">หน้าที่ 2 กำลังทำอยู่</p>
+      </section>
     </div>
     <nav class="chapter-nav">
       <a href="index.html" class="nav-btn btn-home">กลับหน้าหลัก</a>
-      <a href="chapter1-2.html" class="nav-btn btn-next">ตอนถัดไป &rarr;</a>
+      <button id="page-nav" class="nav-btn btn-next" type="button">หน้าถัดไป &rarr;</button>
     </nav>
   </main>
 
@@ -399,6 +431,35 @@
     backgroundSwitch.addEventListener("click", () => setBackgroundEnabled(!backgroundEnabled));
 
     const novelText = document.getElementById("novel-text"), fontSizeInput = document.getElementById("font-size-input");
+    const pageOne = document.getElementById("page-one"), pageTwo = document.getElementById("page-two"), pageNav = document.getElementById("page-nav");
+    let currentPage = 1, pageTransitioning = false;
+
+    function showPage(nextPage) {
+      if (pageTransitioning || nextPage === currentPage) return;
+
+      pageTransitioning = true;
+      const goingForward = nextPage > currentPage;
+      const outgoingPage = currentPage === 1 ? pageOne : pageTwo;
+      const incomingPage = nextPage === 1 ? pageOne : pageTwo;
+
+      incomingPage.hidden = false;
+      outgoingPage.classList.add(goingForward ? "is-leaving-to-left" : "is-leaving-to-right");
+      incomingPage.classList.add(goingForward ? "is-entering-from-right" : "is-entering-from-left");
+
+      document.body.classList.toggle("is-library-page", nextPage === 2);
+      pageNav.innerHTML = nextPage === 1 ? "หน้าถัดไป &rarr;" : "&larr; หน้าก่อนหน้า";
+
+      incomingPage.addEventListener("animationend", () => {
+        outgoingPage.hidden = true;
+        outgoingPage.classList.remove("is-leaving-to-left", "is-leaving-to-right");
+        incomingPage.classList.remove("is-entering-from-right", "is-entering-from-left");
+        currentPage = nextPage;
+        pageTransitioning = false;
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }, { once: true });
+    }
+
+    pageNav.addEventListener("click", () => showPage(currentPage === 1 ? 2 : 1));
     const fontSizeKey = "snf-font-size", minFontSize = 50, maxFontSize = 200;
 
     function applyFontSize(value, save = true) {
