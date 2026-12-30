@@ -354,7 +354,9 @@
   <script>
     const root = document.documentElement, themeSwitch = document.getElementById("theme-switch"), themeStatus = document.getElementById("theme-status");
     const backgroundSwitch = document.getElementById("background-switch"), backgroundCard = document.getElementById("background-setting-card"), backgroundStatus = document.getElementById("background-status");
+    const backgroundKey = "snf-background";
     let backgroundEnabled = false;
+
     function applyTheme(theme, save = true) {
       root.setAttribute("data-theme", theme);
       const isDark = theme === "dark";
@@ -362,15 +364,26 @@
       themeStatus.textContent = isDark ? "โหมดมืด" : "โหมดสว่าง";
       if (save) try { localStorage.setItem("snf-theme", theme); } catch (e) {}
     }
-    function setBackgroundEnabled(enabled) {
+
+    function setBackgroundEnabled(enabled, save = true) {
       backgroundEnabled = enabled;
       document.body.classList.toggle("has-plaza-background", enabled);
       backgroundCard.classList.toggle("is-enabled", enabled);
       backgroundSwitch.setAttribute("aria-checked", String(enabled));
       backgroundStatus.textContent = enabled ? "เปิด" : "ปิด";
+
+      if (save) {
+        try { localStorage.setItem(backgroundKey, String(enabled)); } catch (e) {}
+      }
       if (enabled) applyTheme("dark", true);
     }
+
     applyTheme(root.getAttribute("data-theme") || "light", false);
+
+    let savedBackground = false;
+    try { savedBackground = localStorage.getItem(backgroundKey) === "true"; } catch (e) {}
+    setBackgroundEnabled(savedBackground, false);
+
     themeSwitch.addEventListener("click", () => {
       if (backgroundEnabled) {
         const confirmed = window.confirm("การเปิดโหมดพื้นหลังไว้จะไม่สามารถใช้งานการแสดงผลแบบสว่างได้ กดอีกครั้งเพื่อยืนยัน");
@@ -382,34 +395,43 @@
       }
       applyTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark", true);
     });
+
     backgroundSwitch.addEventListener("click", () => setBackgroundEnabled(!backgroundEnabled));
+
     const novelText = document.getElementById("novel-text"), fontSizeInput = document.getElementById("font-size-input");
     const fontSizeKey = "snf-font-size", minFontSize = 50, maxFontSize = 200;
+
     function applyFontSize(value, save = true) {
       const fontSize = Math.min(maxFontSize, Math.max(minFontSize, Math.round(Number(value) || 100)));
       fontSizeInput.value = String(fontSize);
       novelText.style.fontSize = `${fontSize}%`;
       if (save) try { localStorage.setItem(fontSizeKey, String(fontSize)); } catch (e) {}
     }
+
     let savedFontSize = 100;
     try {
       const storedFontSize = localStorage.getItem(fontSizeKey);
       if (storedFontSize !== null && /^\d+$/.test(storedFontSize)) savedFontSize = Number(storedFontSize);
     } catch (e) {}
     applyFontSize(savedFontSize, false);
+
     fontSizeInput.addEventListener("input", () => {
       const value = Number(fontSizeInput.value);
       if (fontSizeInput.value !== "" && Number.isInteger(value) && value >= minFontSize && value <= maxFontSize) applyFontSize(value);
     });
     fontSizeInput.addEventListener("change", () => applyFontSize(fontSizeInput.value || 100));
+
     if (window.matchMedia) {
       window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", (e) => {
         try { if (!localStorage.getItem("snf-theme")) applyTheme(e.matches ? "dark" : "light", false); } catch (err) {}
       });
     }
+
     const topbar = document.getElementById("topbar");
     window.addEventListener("scroll", () => topbar.classList.toggle("is-scrolled", window.scrollY > 10), { passive: true });
+
     const openBtn = document.getElementById("open-settings"), closeBtn = document.getElementById("close-settings"), drawer = document.getElementById("settings-drawer"), backdrop = document.getElementById("drawer-backdrop");
+
     function setDrawerOpen(open) {
       drawer.classList.toggle("is-open", open);
       backdrop.classList.toggle("is-open", open);
@@ -417,11 +439,14 @@
       drawer.inert = !open;
       document.body.style.overflow = open ? "hidden" : "";
     }
+
     drawer.inert = true;
     openBtn.addEventListener("click", () => setDrawerOpen(true));
     closeBtn.addEventListener("click", () => setDrawerOpen(false));
     backdrop.addEventListener("click", () => setDrawerOpen(false));
-    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && drawer.classList.contains("is-open")) setDrawerOpen(false); });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && drawer.classList.contains("is-open")) setDrawerOpen(false);
+    });
   </script>
 </body>
 </html>
