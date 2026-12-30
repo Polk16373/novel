@@ -51,18 +51,22 @@
       transition: background-color var(--theme-speed) ease, color var(--theme-speed) ease;
     }
 
-    body::before {
-      content: "";
+    #plaza-background {
       position: fixed;
       inset: 0;
       z-index: 0;
-      background: url("images/blacksunplaza.jpg") center center / cover no-repeat;
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.8s ease;
+      background-image: url("images/blacksunplaza.jpg");
+      background-position: center center;
+      background-size: cover;
+      background-repeat: no-repeat;
+      transform: translate3d(0, 0, 0);
+      will-change: opacity;
     }
 
-    body.has-plaza-background::before { opacity: 0.15; }
+    body.has-plaza-background #plaza-background { opacity: 0.15; }
     body > section, body > main { position: relative; z-index: 1; }
 
     .topbar {
@@ -163,6 +167,20 @@
     .background-setting-card.is-enabled::before { opacity: 1; transform: scale(1); }
     .background-setting-card.is-enabled .setting-label .title { color: #fff; }
     .background-setting-card.is-enabled .setting-label .desc { color: #d8deef; }
+    .background-mode-switch {
+      position: relative; width: 52px; height: 30px; flex-shrink: 0; padding: 0;
+      border: 1px solid var(--border); border-radius: 999px; background: transparent;
+      cursor: pointer; transition: border-color 0.25s ease;
+    }
+    .background-mode-switch .switch-thumb {
+      position: absolute; top: 3px; left: 3px; width: 22px; height: 22px;
+      border-radius: 50%; background: var(--muted);
+      transition: transform 0.25s ease, background-color 0.25s ease;
+    }
+    .background-mode-switch[aria-checked="true"] { border-color: #9da3b4; }
+    .background-mode-switch[aria-checked="true"] .switch-thumb {
+      transform: translateX(22px); background: #f4f1c9;
+    }
     .setting-label { display: flex; flex-direction: column; gap: 2px; }
     .setting-label .title { font-size: 15px; font-weight: 700; color: var(--ink); }
     .setting-label .desc { font-size: 12px; color: var(--muted); }
@@ -319,22 +337,8 @@
           <span class="title">การปรับพื้นหลัง</span>
           <span id="background-status" class="desc">ปิด</span>
         </div>
-        <button id="background-switch" class="sky-switch" type="button" role="switch" aria-checked="false" aria-label="เปิดหรือปิดพื้นหลังภาพพลาซ่า">
-          <span class="sky-stars" aria-hidden="true"><span></span><span></span><span></span></span>
-          <span class="sky-clouds" aria-hidden="true"></span>
-          <span class="sky-thumb" aria-hidden="true">
-            <span class="celestial sun-orb">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-                <circle cx="12" cy="12" r="5.5" fill="#ffd93b" />
-                <path d="M12 2.5v2.3M12 19.2v2.3M2.5 12h2.3M19.2 12h2.3M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6" stroke="#ffd93b" stroke-width="2" stroke-linecap="round" />
-              </svg>
-            </span>
-            <span class="celestial moon-orb">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-                <path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z" fill="#f4f1c9" />
-              </svg>
-            </span>
-          </span>
+        <button id="background-switch" class="background-mode-switch" type="button" role="switch" aria-checked="false" aria-label="เปิดหรือปิดพื้นหลังภาพพลาซ่า">
+          <span class="switch-thumb" aria-hidden="true"></span>
         </button>
       </div>
     </div>
@@ -357,13 +361,16 @@
       backgroundCard.classList.toggle("is-enabled", enabled);
       backgroundSwitch.setAttribute("aria-checked", String(enabled));
       backgroundStatus.textContent = enabled ? "เปิด" : "ปิด";
-      applyTheme(enabled ? "dark" : "light", true);
+      if (enabled) applyTheme("dark", true);
     }
     applyTheme(root.getAttribute("data-theme") || "light", false);
     themeSwitch.addEventListener("click", () => {
       if (backgroundEnabled) {
         const confirmed = window.confirm("การเปิดโหมดพื้นหลังไว้จะไม่สามารถใช้งานการแสดงผลแบบสว่างได้ กดอีกครั้งเพื่อยืนยัน");
-        if (confirmed) setBackgroundEnabled(false);
+        if (confirmed) {
+          setBackgroundEnabled(false);
+          applyTheme("light", true);
+        }
         return;
       }
       applyTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark", true);
